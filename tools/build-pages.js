@@ -101,7 +101,7 @@ function connectorPage(r,ctx){
  const uses={};for(const [fam,what,code] of r.uses)(uses[fam]??=[]).push([what,code]);
  const body=`<h1>${esc(r.title)} pinout</h1>
 <p class="lead">${esc(lead)}</p>
-<p class="actions"><a class="button" href="/#pn=${pn}">Open in the viewer</a><a class="button plain" href="/#print=${pn}">Print pinout sheet</a>${r.visual?'':`<a class="button plain" href="/#wires=${pn}">Start a wire list</a>`}</p>
+<p class="actions"><a class="button" href="/#pn=${pn}">Open in the viewer</a><a class="button plain" href="/#print=${pn}">Print pinout sheet</a></p>
 <section class="card faces${r.wide?' stack':''}"><figure>${svg(r.front,'front')}<figcaption>${r.visual?'Front view':'Mating face'}. ${esc(r.status.replace(/ ?Click a pin to see what it does\./,''))}</figcaption></figure>${r.rear?`<figure>${svg(r.rear,'rear')}<figcaption>Rear view, mirrored. This is the side the wires enter.</figcaption></figure>`:''}</section>
 <section class="card source"><h2>Source</h2><p><b>${esc(r.source.kind)}</b> <span class="check ${r.source.state}">${esc(r.source.check)}</span></p><p>${esc(r.source.src.replace(/\.?$/,'.'))} ${esc(r.source.more||'')}</p>${r.refs.length?`<ul>${[...new Map(r.refs.map(x=>[x[1],x])).values()].map(([t,u])=>`<li><a href="${esc(u)}" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>`:''}<p><a href="${esc(r.report)}" rel="nofollow noopener">Report an error</a> <span class="hint">Opens a public form on GitHub. You need a free account.</span></p></section>
 <div class="two"><section class="card"><h2>Part details</h2><dl>${r.facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><p class="notice">${esc(r.notice)}</p></section>
