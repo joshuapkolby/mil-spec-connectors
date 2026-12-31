@@ -2791,9 +2791,12 @@ function fromHash(){const m=/^#pn=(.{1,240})$/.exec(location.hash);if(!m)return 
 addEventListener('hashchange',fromHash);
 // ---- Where to buy: seller links ----
 // A search link opens only when it is clicked. Nothing is sent while browsing.
+// To use a tracked Newark link, set newarkTrack to the affiliate prefix that takes the page address at its end.
+const newarkTrack='';
+const newarkUrl=s=>{const u='https://www.newark.com/search?st='+s;return newarkTrack?newarkTrack+encodeURIComponent(u):u;};
 const partSites=[
- ['Compare prices',[['Octopart',s=>'https://octopart.com/search?q='+s],['FindChips',s=>'https://www.findchips.com/search/'+s],['OEMstrade',s=>'https://www.oemstrade.com/search/'+s]]],
- ['Distributors',[['DigiKey',s=>'https://www.digikey.com/en/products/result?keywords='+s],['Mouser',s=>'https://www.mouser.com/c/?q='+s]]]
+ ['Distributors',[['Newark',newarkUrl],['DigiKey',s=>'https://www.digikey.com/en/products/result?keywords='+s],['Mouser',s=>'https://www.mouser.com/c/?q='+s]]],
+ ['Compare prices',[['Octopart',s=>'https://octopart.com/search?q='+s],['FindChips',s=>'https://www.findchips.com/search/'+s],['OEMstrade',s=>'https://www.oemstrade.com/search/'+s]]]
 ];
 const portOf=q=>q.standard==='PORT'||q.port?portAlias.get(portKey(q.title.replace(/ PLUG$/,''))):null;
 // Insert codes such as C35 are not orderable, so search for a plug that uses the insert.
