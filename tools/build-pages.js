@@ -25,6 +25,10 @@ const groups=[
  ['lemo-b','LEMO B Series connectors','Push-pull circular connectors with 2 to 64 contacts.',r=>/LEMO/.test(r.family)],
  ['fischer','Fischer connectors','Core, Freedom and MiniMax contact blocks.',r=>/Fischer/.test(r.family)],
  ['coaxial','Coaxial and RF connectors','MIL-PRF-39012 types and common coax connectors.',r=>/39012|^Coaxial|Analog monochrome/.test(r.family)],
+ ['wire-to-board','Wire-to-board connectors and pin headers','JST, Molex, 0.1 inch pin headers and ribbon cable headers, listed by family and pin count.',r=>r.wtb],
+ ['m8-m12-sensor','M8, M12 and 7/8 inch connectors','Round threaded connectors for sensors, machines and industrial networks, in each coding.',r=>/^(M8|M12|7\/8 inch) circular/.test(r.family)],
+ ['vehicle','Sealed vehicle connectors','Deutsch DT and DTM and AMP Superseal connectors for trucks and machines.',r=>/DEUTSCH DTM? Series|Superseal/.test(r.family)],
+ ['power','Power connectors','IEC 60320 cord connectors, NEMA outlets and plugs, and battery connectors.',r=>/^IEC 60320|^NEMA|XT series/.test(r.family)],
  ['computer-audio-video','USB, video, network, serial and audio connectors','Common electronic interfaces with the function of each pin.',r=>r.port],
  ['other-military','Other military connectors','Audio, shipboard, relay socket, junction module and small circular types.',()=>true]
 ];
@@ -38,6 +42,8 @@ async function collect(){
   const face=view=>renderSvg(current,model,view,true,'',false);
   for(const r of searchRows){
    show(resolvePart(r.code));const q=current,l=model;
+   // The cable half of a wire-to-board pair is the mirror image, so it shares the header page.
+   if(ports[q.port]?.wtb&&q.portPlug)continue;
    if(!l||q.error||seen.has(q.title)||r.text==='Your layout')continue;seen.add(q.title);
    const x=crossRefs(q),arr=byCode.get(q.title),sig=!l.visual&&sigOf(q)||null;
    // Part numbers that use an insert, for each connector series and body style.
@@ -45,7 +51,7 @@ async function collect(){
    if(arr&&q.style==='Insert only')for(const f of Object.values(needFam))if(f.src===arr.fam)for(const [k,t] of [['plug','Cable plug'],['jam','Jam-nut receptacle'],['flange','Flange receptacle']])for(const [g,w] of [['S','sockets'],['P','pins']]){const p=partFor(f,arr,k,g);if(p&&!p.ref)uses.push([f.t,`${t}, ${w}`,p.code]);}
    const m=/^389-II-(.*)$/.exec(q.key||''),h=/^264-(.*)$/.exec(q.key||'');
    const insert=q.style==='Insert only'?null:m?'38999-II/'+m[1]:h?'26482/'+h[1]:/^[A-HJ]\d+$/.test(q.key||'')?q.key:null;
-   rows.push({title:q.title,family:q.family||'',style:q.style||'',shell:q.shell||'',port:!!q.port,kind:r.text,
+   rows.push({title:q.title,family:q.family||'',style:q.style||'',shell:q.shell||'',port:!!q.port,wtb:!!ports[q.port]?.wtb,half:ports[q.port]?.mate?(q.portPlug?ports[q.port].cb:ports[q.port].eq)[0]:'',name:ports[q.port]?.mate?ports[q.port].t:'',kind:r.text,
     count:(l.pts||[]).length||q.count||0,visual:!!l.visual,facts:[...$('meta').children].map(d=>[d.children[0].textContent,d.children[1].textContent]),
     front:face('front'),rear:l.visual?null:face('rear'),wide:/class="wide/.test(face('front')),
     pins:(l.pts||[]).filter(p=>!p[0].startsWith('~')).map(p=>[p[0],p[3]||l.size||'',sig?.[p[0]]||'']),
@@ -91,7 +97,7 @@ function connectorPage(r,ctx){
  const {link,groupOf,near}=ctx,g=groupOf(r),fact=k=>r.facts.find(f=>f[0]===k)?.[1],n=r.count;
  const contacts=fact('Contacts')||'',shellText=r.shell&&!r.port&&/^\d/.test(r.shell)?`, shell size ${r.shell}`:'';
  const isInsert=r.style==='Insert only';
- const lead=r.port?`Pinout of the ${r.kind.replace(/ • .*$/,'')} ${/PLUG$/.test(r.title)?'cable plug':'connector'}, with ${plural(n,'contact')}.${fact('View')?` The drawing shows the ${fact('View').charAt(0).toLowerCase()+fact('View').slice(1)}.`:''}`:
+ const lead=r.half?`Pinout of the ${r.name.replace(/, .*$/,'')} ${r.half}, with ${plural(n,'contact')}. ${r.wtb?'The cable half is the mirror image. ':''}`.trim():r.port?`Pinout of the ${r.kind.replace(/ • .*$/,'')} ${/PLUG$/.test(r.title)?'cable plug':'connector'}, with ${plural(n,'contact')}.${fact('View')?` The drawing shows the ${fact('View').charAt(0).toLowerCase()+fact('View').slice(1)}.`:''}`:
   isInsert?`${r.title} is a contact arrangement for ${r.family.replace(/ insert reference$/,'')} connectors${shellText}. It has ${contacts.replace(/ pins\b/,' contacts').replace(' · ',', size ')||plural(n,'contact')}.`:
   `${r.title}: ${/^Not /.test(r.style)||!r.style?'':r.style.charAt(0).toLowerCase()+r.style.slice(1)+', '}${r.family.replace(/ • /g,', ')}${shellText}. Contacts: ${contacts.replace(' · ',', size ')||n}.`;
  const named=r.pins.some(p=>p[2]),sized=r.pins.some(p=>p[1]);
@@ -102,7 +108,7 @@ function connectorPage(r,ctx){
  const body=`<h1>${esc(r.title)} pinout</h1>
 <p class="lead">${esc(lead)}</p>
 <p class="actions"><a class="button" href="/#pn=${pn}">Open in the viewer</a><a class="button plain" href="/#print=${pn}">Print pinout sheet</a></p>
-<section class="card faces${r.wide?' stack':''}"><figure>${svg(r.front,'front')}<figcaption>${r.visual?'Front view':'Mating face'}. ${esc(r.status.replace(/ ?Click a pin to see what it does\./,''))}</figcaption></figure>${r.rear?`<figure>${svg(r.rear,'rear')}<figcaption>Rear view, mirrored. This is the side the wires enter.</figcaption></figure>`:''}</section>
+<section class="card faces${r.wide?' stack':''}"><figure>${svg(r.front,'front')}<figcaption>${r.visual?'Front view':'Mating face'}. ${esc(r.status.replace(/ ?Click a pin to see what it does\./,''))}</figcaption></figure>${r.rear?`<figure>${svg(r.rear,'rear')}<figcaption>Rear view, mirrored. This is the side ${r.wtb?'that faces the board':'the wires enter'}.</figcaption></figure>`:''}</section>
 <section class="card source"><h2>Source</h2><p><b>${esc(r.source.kind)}</b> <span class="check ${r.source.state}">${esc(r.source.check)}</span></p><p>${esc(r.source.src.replace(/\.?$/,'.'))} ${esc(r.source.more||'')}</p>${r.refs.length?`<ul>${[...new Map(r.refs.map(x=>[x[1],x])).values()].map(([t,u])=>`<li><a href="${esc(u)}" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>`:''}<p><a href="${esc(r.report)}" rel="nofollow noopener">Report an error</a> <span class="hint">Opens a public form on GitHub. You need a free account.</span></p></section>
 <div class="two"><section class="card"><h2>Part details</h2><dl>${r.facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><p class="notice">${esc(r.notice)}</p></section>
 <section class="card"><h2>Pin table</h2>${r.pins.length?`<div class="pins${named?' named':''}">${parts.map(table).join('')}</div>${named?'':'<p class="hint">These are contact positions. The signals depend on your equipment.</p>'}`:'<p>The source drawing does not number the contacts.</p>'}</section></div>
@@ -133,10 +139,10 @@ ${near.length?`<section class="card"><h2>More ${esc(g[1])}</h2>${codes(near.map(
  for(const [id,title,text] of shown){
   const list=members.get(id);
   out(`connectors/${id}.html`,shellPage({url:'/connectors/'+id,title:`${title}: pinouts and mating faces`,desc:`${text} ${list.length} pages with the mating face, pin table and source.`,crumbs:[['Connector pages','/connectors/'],[title,null]],
-   body:`<h1>${esc(title)}</h1><p class="lead">${esc(text)}</p><section class="card scroll"><table class="index"><thead><tr><th>Part or insert</th><th>Contacts</th><th>Shell</th><th>Type</th></tr></thead><tbody>${list.map(r=>`<tr><td><a href="/connectors/${slugOf(r.title)}">${esc(r.title)}</a></td><td>${r.count}</td><td>${esc(r.port?'':r.shell)}</td><td>${esc(r.style==='Insert only'?'Insert':r.port?r.kind.replace(/ • .*$/,'')+(/PLUG$/.test(r.title)?', cable plug':''):[r.style,r.family.replace(/ • .*$/,'')].filter(Boolean).join(', '))}</td></tr>`).join('')}</tbody></table></section>`}));
+   body:`<h1>${esc(title)}</h1><p class="lead">${esc(text)}</p><section class="card scroll"><table class="index"><thead><tr><th>Part or insert</th><th>Contacts</th><th>Shell</th><th>Type</th></tr></thead><tbody>${list.map(r=>`<tr><td><a href="/connectors/${slugOf(r.title)}">${esc(r.title)}</a></td><td>${r.count}</td><td>${esc(r.port?'':r.shell)}</td><td>${esc(r.style==='Insert only'?'Insert':r.half?`${r.name}, ${r.half}`:r.port?r.kind.replace(/ • .*$/,'')+(/PLUG$/.test(r.title)?', cable plug':''):[r.style,r.family.replace(/ • .*$/,'')].filter(Boolean).join(', '))}</td></tr>`).join('')}</tbody></table></section>`}));
   urls.push('/connectors/'+id);
  }
- out('connectors/index.html',shellPage({url:'/connectors/',title:'Connector pinouts by family',desc:`${rows.length} connector and insert pages with mating faces, pin tables and sources. Browse MIL-DTL-38999, 26482, 5015, Micro-D, D-Sub, LEMO, USB and more.`,crumbs:[['Connector pages',null]],
+ out('connectors/index.html',shellPage({url:'/connectors/',title:'Connector pinouts by family',desc:`${rows.length} connector and insert pages with mating faces, pin tables and sources. Browse MIL-DTL-38999, 26482, 5015, Micro-D, D-Sub, LEMO, M12, JST, Molex, Deutsch, NEMA, USB and more.`,crumbs:[['Connector pages',null]],
   body:`<h1>Connector pinouts by family</h1><p class="lead">${rows.length.toLocaleString('en-US')} pages, each with the mating face, pin table, source and part details. To look up another part number, <a href="/">use the search box</a>.</p><div class="tiles">${shown.map(([id,t,text])=>`<a class="card tile" href="/connectors/${id}"><b>${esc(t)}</b><span>${esc(text)}</span><small>${plural(members.get(id).length,'page')}</small></a>`).join('')}</div>`}));
  // Each guide file starts with its title and description in a comment.
  const guides=fs.readdirSync(path.join(__dirname,'guides')).filter(f=>f.endsWith('.html')).sort().map(f=>{
@@ -146,7 +152,7 @@ ${near.length?`<section class="card"><h2>More ${esc(g[1])}</h2>${codes(near.map(
   return {id,title:m[1],desc:m[2],body};
  });
  for(const g of guides){out(`guides/${g.id}.html`,shellPage({url:'/guides/'+g.id,title:g.title,desc:g.desc,crumbs:[['Guides','/guides/'],[g.title,null]],body:`<article class="card guide"><h1>${esc(g.title)}</h1>${g.body}</article>`}));urls.push('/guides/'+g.id);}
- out('guides/index.html',shellPage({url:'/guides/',title:'Connector guides',desc:'Short guides to reading mil-spec connector part numbers and pinouts.',crumbs:[['Guides',null]],body:`<h1>Connector guides</h1><div class="tiles">${guides.map(g=>`<a class="card tile" href="/guides/${g.id}"><b>${esc(g.title)}</b><span>${esc(g.desc)}</span></a>`).join('')}</div>`}));
+ out('guides/index.html',shellPage({url:'/guides/',title:'Connector guides',desc:'Short guides to identifying connectors and reading part numbers and pinouts.',crumbs:[['Guides',null]],body:`<h1>Connector guides</h1><div class="tiles">${guides.map(g=>`<a class="card tile" href="/guides/${g.id}"><b>${esc(g.title)}</b><span>${esc(g.desc)}</span></a>`).join('')}</div>`}));
  out('icon.png',Buffer.from(icon.split(',')[1],'base64'));
  out('robots.txt',`User-agent: *\nAllow: /\nSitemap: ${site}sitemap.xml\n`);
  out('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`<url><loc>${site}${u.slice(1)}</loc></url>`).join('\n')}\n</urlset>\n`);

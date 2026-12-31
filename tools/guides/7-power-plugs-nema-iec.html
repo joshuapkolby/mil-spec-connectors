@@ -1,0 +1,35 @@
+<!--
+title: Power plugs and cords: NEMA and IEC 60320 types
+desc: Tell a C13 from a C15 or C19, read a NEMA number such as 5-20R or L14-30P, and see which blade is hot, neutral and ground on each type.
+-->
+<p class="lead">Two systems cover most equipment power in North America. IEC 60320 covers the cord end that goes into the equipment. NEMA covers the end that goes into the wall.</p>
+<h2>IEC cord connectors</h2>
+<p>Odd numbers are the connector on the cord. The next even number is the matching inlet on the equipment.</p>
+<div class="scroll"><table><thead><tr><th>Cord</th><th>Inlet</th><th>Rated</th><th>Where you see it</th></tr></thead><tbody>
+<tr><td>{{pn:IEC C5}}</td><td>{{pn:IEC C6}}</td><td>2.5 A</td><td>Laptop supplies, cloverleaf shape</td></tr>
+<tr><td>{{pn:IEC C7}}</td><td>{{pn:IEC C8}}</td><td>2.5 A</td><td>Small electronics, figure-8 shape, no earth</td></tr>
+<tr><td>{{pn:IEC C13}}</td><td>{{pn:IEC C14}}</td><td>10 A</td><td>Computers, monitors and instruments</td></tr>
+<tr><td>{{pn:IEC C15}}</td><td>{{pn:IEC C16}}</td><td>10 A</td><td>Hot equipment, with one extra notch</td></tr>
+<tr><td>{{pn:IEC C19}}</td><td>{{pn:IEC C20}}</td><td>16 A</td><td>Servers, UPS units and rack power strips</td></tr>
+</tbody></table></div>
+<p>These are the international ratings at 250 V. North American ratings can be higher, so read the marks on the part.</p>
+<p>On the cord connector, look into the holes with earth at the top. Line is at the lower right and neutral is at the lower left. The inlet is the mirror image.</p>
+<h2>Read a NEMA number</h2>
+<p class="big">L 14 - 30 R</p>
+<ul><li><b>L:</b> locking. Twist to lock. No L means straight blades.</li><li><b>14:</b> the voltage and wiring type.</li><li><b>30:</b> the current in amps.</li><li><b>R or P:</b> R is the receptacle and P is the plug.</li></ul>
+<div class="scroll"><table><thead><tr><th>Type</th><th>Voltage</th><th>Wires</th><th>Examples</th></tr></thead><tbody>
+<tr><td>1</td><td>125 V</td><td>Hot, neutral</td><td>{{pn:NEMA 1-15R}}</td></tr>
+<tr><td>5</td><td>125 V</td><td>Hot, neutral, ground</td><td>{{pn:NEMA 5-15R}}, {{pn:NEMA 5-20R}}, {{pn:NEMA L5-30R}}</td></tr>
+<tr><td>6</td><td>250 V</td><td>Two hots, ground</td><td>{{pn:NEMA 6-20R}}, {{pn:NEMA 6-50R}}, {{pn:NEMA L6-30R}}</td></tr>
+<tr><td>10</td><td>125/250 V</td><td>Two hots, neutral, no ground</td><td>{{pn:NEMA 10-30R}}, {{pn:NEMA 10-50R}}</td></tr>
+<tr><td>14</td><td>125/250 V</td><td>Two hots, neutral, ground</td><td>{{pn:NEMA 14-30R}}, {{pn:NEMA 14-50R}}, {{pn:NEMA L14-30R}}</td></tr>
+<tr><td>15</td><td>250 V, 3-phase</td><td>Three hots, ground</td><td>{{pn:NEMA L15-20R}}, {{pn:NEMA L15-30R}}</td></tr>
+<tr><td>21</td><td>120/208 V, 3-phase</td><td>Three hots, neutral, ground</td><td>{{pn:NEMA L21-20R}}, {{pn:NEMA L21-30R}}</td></tr>
+</tbody></table></div>
+<h2>Which blade is which</h2>
+<p>On NEMA drawings, G is ground, W is neutral, and X, Y and Z are hot. Here is the common household outlet with the ground at the top. L marks the hot side.</p>
+{{face:NEMA 5-15R}}
+<p>Wall outlets are often mounted with the ground at the bottom, which puts neutral at the upper left. Work from the ground and the wider neutral slot, not from left and right.</p>
+<p class="notice">Mains wiring can kill. Turn off and lock out the power, test that it is dead, and follow your local electrical code. If you are not trained for this work, hire an electrician.</p>
+<h2>Sources</h2>
+<ul><li>IEC 60320-1, clause 8.6, contact positions</li><li>Hubbell straight blade and watertight wiring device catalogs</li><li>Wikipedia, NEMA connector and IEC 60320 articles, for typical uses</li></ul>

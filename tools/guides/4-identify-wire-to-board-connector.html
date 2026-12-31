@@ -1,0 +1,38 @@
+<!--
+title: Identify a JST or Molex connector by pin spacing
+desc: How to measure pin spacing and tell apart JST PH, XH, SH, GH, ZH, EH and VH, Molex KK, PicoBlade, Micro-Fit and Mini-Fit Jr., and 0.1 inch headers.
+-->
+<p class="lead">Most small plastic plugs on circuit boards look alike. The spacing between the pins, called the pitch, narrows it down faster than anything else.</p>
+<h2>Measure the spacing</h2>
+<ol>
+<li>Unplug the connector and look at the pins in the board header.</li>
+<li>Measure from the center of the first pin to the center of the last pin in one row.</li>
+<li>Divide by the number of pins in that row minus one.</li>
+</ol>
+<p>For example, a 6-pin header that measures 10 mm from the first pin to the last has 5 gaps, so the spacing is 2 mm. Measuring the whole row is better than measuring one gap, because it spreads out the error.</p>
+<p>The <a href="/">viewer</a> does this for you. Open “Help me identify a connector” and enter what you counted and measured.</p>
+<h2>Spacing chart</h2>
+<div class="scroll"><table><thead><tr><th>Spacing</th><th>Rows</th><th>Family</th><th>What to look for</th><th>Example</th></tr></thead><tbody>
+<tr><td>1.0 mm</td><td>1</td><td>JST SH</td><td>Very small, surface mount</td><td>{{pn:JST SH 4-PIN}}</td></tr>
+<tr><td>1.25 mm</td><td>1</td><td>JST GH</td><td>Has a positive lock</td><td>{{pn:JST GH 6-PIN}}</td></tr>
+<tr><td>1.25 mm</td><td>1</td><td>Molex PicoBlade</td><td>No positive lock</td><td>{{pn:MOLEX PICOBLADE 4-PIN}}</td></tr>
+<tr><td>1.5 mm</td><td>1</td><td>JST ZH</td><td>Like a smaller PH</td><td>{{pn:JST ZH 4-PIN}}</td></tr>
+<tr><td>2.0 mm</td><td>1</td><td>JST PH</td><td>One wide window in the header wall</td><td>{{pn:JST PH 4-PIN}}</td></tr>
+<tr><td>2.5 mm</td><td>1</td><td>JST XH</td><td>Two slots in one header wall</td><td>{{pn:JST XH 4-PIN}}</td></tr>
+<tr><td>2.5 mm</td><td>1</td><td>JST EH</td><td>Low, thin header</td><td>{{pn:JST EH 4-PIN}}</td></tr>
+<tr><td>2.54 mm</td><td>1</td><td>Molex KK 254</td><td>One tall wall behind the pins</td><td>{{pn:MOLEX KK 254 4-PIN}}</td></tr>
+<tr><td>2.54 mm</td><td>1 or 2</td><td>Pin headers and ribbon cable</td><td>Square pins, open or in a plain box</td><td>{{pn:PIN HEADER 1X4}}, {{pn:IDC HEADER 2X5}}</td></tr>
+<tr><td>3.0 mm</td><td>1 or 2</td><td>Molex Micro-Fit 3.0</td><td>A separate cell for each pin, with a latch</td><td>{{pn:MICRO-FIT 3.0 4-PIN}}</td></tr>
+<tr><td>3.96 mm</td><td>1</td><td>JST VH</td><td>Large, with a tall lock wall</td><td>{{pn:JST VH 3-PIN}}</td></tr>
+<tr><td>3.96 mm</td><td>1</td><td>Molex KK 396</td><td>Like KK 254, but wider</td><td>{{pn:MOLEX KK 396 4-PIN}}</td></tr>
+<tr><td>4.2 mm</td><td>2</td><td>Molex Mini-Fit Jr.</td><td>The PC power connector type</td><td>{{pn:MINI-FIT JR 8-PIN}}</td></tr>
+</tbody></table></div>
+<h2>Same spacing, different connector</h2>
+<p>Three pairs cause most mistakes: GH and PicoBlade at 1.25 mm, XH and EH at 2.5 mm, and VH and KK 396 at 3.96 mm. The halves of different families are not made to mate. Compare the shape of the header and the lock before you order.</p>
+<p>JST XH at 2.5 mm and Molex KK at 2.54 mm are also easy to mix up. Over 10 pins the difference is only about 0.4 mm, so use the shape and not the ruler.</p>
+<h2>Find pin 1</h2>
+<p>These pages show where the maker counts from. The plug you hold is the mirror image of the header on the board. Here is JST PH with four pins, with the header on the left and the view from behind on the right.</p>
+{{face:JST PH 4-PIN}}
+<p>The number tells you the position only. Two products can use the same connector with power and ground swapped, so check with a meter before you connect a battery.</p>
+<h2>Sources</h2>
+<ul><li>JST catalog sheets for the PH, XH, SH, GH, ZH, EH and VH series</li><li>Molex drawings for KK 6410, Micro-Fit 43045 and Mini-Fit Jr. 5566</li><li>KiCad footprint library</li></ul>
