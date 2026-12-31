@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mil-spec-connectors.joshuakolby.workers.dev/sitemap.xml

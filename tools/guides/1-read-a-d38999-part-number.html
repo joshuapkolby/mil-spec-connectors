@@ -1,0 +1,59 @@
+<!--
+title: How to read a D38999 part number
+desc: What each letter and number means in a MIL-DTL-38999 Series III or IV part number, with tables for class, shell size, contacts and keying.
+-->
+<p class="lead">A D38999 number tells you the connector style, finish, shell size, contact pattern, contact type and keying. This guide takes {{pn:D38999/26WC35SN}} apart, one piece at a time.</p>
+<p class="big">D38999 / 26 W C 35 S N</p>
+<table><thead><tr><th>Piece</th><th>In the example</th><th>What it means</th></tr></thead><tbody>
+<tr><td>D38999</td><td>MIL-DTL-38999</td><td>The specification. The numbers in this form are Series III and Series IV.</td></tr>
+<tr><td>/26</td><td>Straight plug, Series III</td><td>The detail sheet, which sets the connector style.</td></tr>
+<tr><td>W</td><td>Aluminum, olive drab cadmium</td><td>The class, which sets the shell material and finish.</td></tr>
+<tr><td>C</td><td>Shell size 13</td><td>The shell size, as a letter.</td></tr>
+<tr><td>35</td><td>Arrangement 13-35, 22 contacts</td><td>The contact pattern for that shell size.</td></tr>
+<tr><td>S</td><td>Sockets</td><td>The contact type.</td></tr>
+<tr><td>N</td><td>Normal</td><td>The keying position.</td></tr>
+</tbody></table>
+<h2>Detail sheet</h2>
+<p>These are the common styles. The full site covers the hermetic versions too.</p>
+<table><thead><tr><th>Sheet</th><th>Series</th><th>Style</th></tr></thead><tbody>
+<tr><td>/20</td><td>III</td><td>Wall-mount flange receptacle</td></tr>
+<tr><td>/24</td><td>III</td><td>Jam-nut receptacle</td></tr>
+<tr><td>/26</td><td>III</td><td>Straight plug</td></tr>
+<tr><td>/40</td><td>IV</td><td>Wall-mount flange receptacle</td></tr>
+<tr><td>/44</td><td>IV</td><td>Jam-nut receptacle</td></tr>
+<tr><td>/46</td><td>IV</td><td>Plug with EMI grounding</td></tr>
+</tbody></table>
+<h2>Class: shell material and finish</h2>
+<p>The salt spray column is a test requirement, not a service life.</p>
+<div class="scroll"><table><thead><tr><th>Class</th><th>Shell</th><th>Finish</th><th>Salt spray test</th><th>Notes</th></tr></thead><tbody>
+<tr><td>F</td><td>Aluminum</td><td>Electroless nickel</td><td>48 hours</td><td></td></tr>
+<tr><td>G</td><td>Aluminum</td><td>Electroless nickel</td><td>48 hours</td><td>Space grade</td></tr>
+<tr><td>H</td><td>Stainless steel</td><td>Passivated</td><td>500 hours</td><td>Space grade</td></tr>
+<tr><td>J</td><td>Composite</td><td>Olive drab cadmium</td><td>2,000 hours</td><td></td></tr>
+<tr><td>K</td><td>Stainless steel</td><td>Passivated</td><td>500 hours</td><td>Firewall class</td></tr>
+<tr><td>L</td><td>Stainless steel</td><td>Electrodeposited nickel</td><td>500 hours</td><td></td></tr>
+<tr><td>M</td><td>Composite</td><td>Electroless or electrodeposited nickel</td><td>2,000 hours</td><td></td></tr>
+<tr><td>N</td><td>Stainless steel</td><td>Electrodeposited nickel</td><td>48 hours</td><td></td></tr>
+<tr><td>S</td><td>Stainless steel</td><td>Electrodeposited nickel</td><td>500 hours</td><td>Firewall class</td></tr>
+<tr><td>T</td><td>Aluminum</td><td>Nickel fluorocarbon polymer</td><td>500 hours</td><td></td></tr>
+<tr><td>W</td><td>Aluminum</td><td>Olive drab cadmium</td><td>500 hours</td><td></td></tr>
+<tr><td>Y</td><td>Stainless steel</td><td>Passivated</td><td>500 hours</td><td></td></tr>
+<tr><td>Z</td><td>Aluminum</td><td>Black zinc-nickel</td><td>500 hours</td><td></td></tr>
+</tbody></table></div>
+<h2>Shell size</h2>
+<table><thead><tr><th>Letter</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>J</th></tr></thead><tbody><tr><td>Size</td><td>9</td><td>11</td><td>13</td><td>15</td><td>17</td><td>19</td><td>21</td><td>23</td><td>25</td></tr></tbody></table>
+<p>The letter I is skipped.</p>
+<h2>Contact arrangement</h2>
+<p>The two digits only mean something together with the shell size. {{pn:C35}} has 22 contacts, but {{pn:D35}} has 37. The patterns are set by MIL-STD-1560. Browse them in the <a href="/connectors/mil-dtl-38999-inserts">list of 38999 inserts</a>.</p>
+<h2>Contact type</h2>
+<table><thead><tr><th>Letter</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>P</td><td>Pins</td></tr><tr><td>S</td><td>Sockets</td></tr>
+<tr><td>A</td><td>Same as P, but supplied without the contacts</td></tr><tr><td>B</td><td>Same as S, but supplied without the contacts</td></tr>
+<tr><td>H</td><td>Pins rated for 1,500 mating cycles</td></tr><tr><td>J</td><td>Sockets rated for 1,500 mating cycles</td></tr>
+</tbody></table>
+<h2>Keying</h2>
+<p>N is the normal position. Series III also has A, B, C, D and E. The keys around the shell move, so a plug only mates with a receptacle that has the same letter. The contact pattern itself does not turn.</p>
+<h2>Find the mating half</h2>
+<p>Keep the shell size, arrangement and keying letter. Change the style from plug to receptacle, and swap pins for sockets. For {{pn:D38999/26WC35SN}}, that gives {{pn:D38999/24WC35PN}} with a jam nut or {{pn:D38999/20WC35PN}} with a flange.</p>
+<h2>Sources</h2>
+<ul><li>MIL-DTL-38999N with Amendment 2, Table II, for the classes</li><li>MIL-STD-1560C with Change 3, for the contact arrangements</li><li><a href="https://nepp.nasa.gov/npsl/connectors/m38999/38999_s3.htm" rel="noopener">NASA parts list, MIL-DTL-38999 Series III and IV</a>, for the number format and shell letters</li><li><a href="https://www.farnell.com/datasheets/1740882.pdf" rel="noopener">Amphenol 38999 catalog</a>, for the contact letters and keying</li></ul>
