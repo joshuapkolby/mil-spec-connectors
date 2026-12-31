@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>M12 connector codings compared: A, B, D, X, S, T, K and L</title>
+<meta name="description" content="What each M12 coding is used for, how many pins it has, typical ratings, and the usual wire colors for sensors, PROFINET and PROFIBUS.">
+<link rel="canonical" href="https://mil-spec-connectors.joshuakolby.workers.dev/guides/m12-codings-compared">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="stylesheet" href="/pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mil-spec-connectors.joshuakolby.workers.dev/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://mil-spec-connectors.joshuakolby.workers.dev/guides/"},{"@type":"ListItem","position":3,"name":"M12 connector codings compared: A, B, D, X, S, T, K and L","item":"https://mil-spec-connectors.joshuakolby.workers.dev/guides/m12-codings-compared"}]}</script>
+</head>
+<body>
+<header class="mast"><div class="wrap"><a class="home" href="/">Electronic Connector Type Assistant</a><nav aria-label="Site"><a href="/">Look up a part</a><a href="/connectors/">All connector pages</a><a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <span>M12 connector codings compared: A, B, D, X, S, T, K and L</span></nav>
+<article class="card guide"><h1>M12 connector codings compared: A, B, D, X, S, T, K and L</h1><p class="lead">Every M12 connector has the same 12 mm thread, but the letter code sets the key shape and the pins. The code stops you from plugging a network cable into a power port. Two M12 connectors mate only if the code matches.</p>
+<div class="scroll"><table><thead><tr><th>Code</th><th>Used for</th><th>Pins</th><th>Typical rating</th><th>Pinout</th></tr></thead><tbody>
+<tr><td>A</td><td>Sensors, DC power, CANopen, DeviceNet</td><td>4, 5, 8, 12, 17</td><td>4 A with 4 or 5 pins, 2 A with 8, 1.5 A with 12 or 17</td><td><a href="/connectors/m12-a-4-pin">M12-A 4-PIN</a>, <a href="/connectors/m12-a-5-pin">M12-A 5-PIN</a>, <a href="/connectors/m12-a-8-pin">M12-A 8-PIN</a></td></tr>
+<tr><td>B</td><td>PROFIBUS</td><td>5</td><td>60 V, 4 A</td><td><a href="/connectors/m12-b-5-pin">M12-B 5-PIN</a></td></tr>
+<tr><td>D</td><td>100 Mbit/s Ethernet, PROFINET, EtherCAT</td><td>4</td><td>60 V, 4 A</td><td><a href="/connectors/m12-d-4-pin">M12-D 4-PIN</a></td></tr>
+<tr><td>X</td><td>Gigabit and 10 Gigabit Ethernet</td><td>8</td><td>0.5 A</td><td><a href="/connectors/m12-x-8-pin">M12-X 8-PIN</a></td></tr>
+<tr><td>S</td><td>AC power</td><td>2 or 3 plus earth</td><td>630 V, 12 A</td><td><a href="/connectors/m12-s-4-pin">M12-S 4-PIN</a></td></tr>
+<tr><td>K</td><td>AC power</td><td>4 plus earth</td><td>630 V, 12 A</td><td><a href="/connectors/m12-k-5-pin">M12-K 5-PIN</a></td></tr>
+<tr><td>T</td><td>DC power</td><td>4</td><td>63 V, 12 A</td><td><a href="/connectors/m12-t-4-pin">M12-T 4-PIN</a></td></tr>
+<tr><td>L</td><td>DC power</td><td>4, or 4 plus earth</td><td>63 V, 16 A</td><td><a href="/connectors/m12-l-5-pin">M12-L 5-PIN</a></td></tr>
+</tbody></table></div>
+<p>Ratings differ by maker and cable. Use the data sheet for the exact part.</p>
+<h2>The A-coded sensor connector</h2>
+<p>If you have a sensor with a round 12 mm plug, it is almost always A-coded. Here is the 4-pin version.</p>
+<div class="faces"><figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="front-title front-desc" class="wide " viewBox="-180 -161 360 326"><title id="front-title">M12-A 4-PIN — male connector mating face</title><desc id="front-desc">Phoenix Contact M5 to M12 catalog, pages 44 to 47. 4 positions. Schematic, not to scale. The key is at the bottom here. The most common sensor connector. With a DC sensor, pin 1 is usually + and pin 3 is usually −. Wire colors are the usual ones for ready-made cables. Your cable may differ.  Verify against the controlling drawing.</desc><text x="0" y="-144" class="t" fill="#334d66" font-size="13" letter-spacing=".9">MALE CONNECTOR MATING FACE</text><g data-connector-body="true"><g><circle cx="0" cy="0" r="122" fill="#d6e2ee" stroke="#365672" stroke-width="2.2"/><circle cx="0" cy="0" r="100" fill="#f7fbff" stroke="#365672" stroke-width="2.2"/><circle cx="0" cy="98" r="13" fill="#fff" stroke="#365672" stroke-width="2"/></g></g><g data-contact="1" transform="translate(-46 46)"><title>Contact 1 · Brown</title><circle class="contact-shape" r="16" fill="#ccece8" stroke="#056e68" stroke-width="1.45"/><text class="t" fill="#102b44" font-size="15">1</text></g><g data-contact="2" transform="translate(46 46)"><title>Contact 2 · White</title><circle class="contact-shape" r="16" fill="#ccece8" stroke="#056e68" stroke-width="1.45"/><text class="t" fill="#102b44" font-size="15">2</text></g><g data-contact="3" transform="translate(46 -46)"><title>Contact 3 · Blue</title><circle class="contact-shape" r="16" fill="#ccece8" stroke="#056e68" stroke-width="1.45"/><text class="t" fill="#102b44" font-size="15">3</text></g><g data-contact="4" transform="translate(-46 -46)"><title>Contact 4 · Black</title><circle class="contact-shape" r="16" fill="#ccece8" stroke="#056e68" stroke-width="1.45"/><text class="t" fill="#102b44" font-size="15">4</text></g><text x="0" y="146" class="t" fill="#334d66" font-size="10.14">M12-A 4-PIN · 4 contacts · SCHEMATIC / NOT TO SCALE</text></svg><figcaption>Mating face</figcaption></figure><figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rear-title rear-desc" class="wide " viewBox="-180 -161 360 326"><title id="rear-title">M12-A 4-PIN — male connector rear view (mirrored)</title><desc id="rear-desc">Phoenix Contact M5 to M12 catalog, pages 44 to 47. 4 positions. Schematic, not to scale. The key is at the bottom here. The most common sensor connector. With a DC sensor, pin 1 is usually + and pin 3 is usually −. Wire colors are the usual ones for ready-made cables. Your cable may differ.  Verify against the controlling drawing.</desc><text x="0" y="-144" class="t" fill="#334d66" font-size="13" letter-spacing=".9">MALE CONNECTOR REAR VIEW (MIRRORED)</text><g data-connector-body="true"><g transform="scale(-1 1)"><circle cx="0" cy="0" r="122" fill="#d6e2ee" stroke="#365672" stroke-width="2.2"/><circle cx="0" cy="0" r="100" fill="#f7fbff" stroke="#365672" stroke-width="2.2"/><circle cx="0" cy="98" r="13" fill="#fff" stroke="#365672" stroke-width="2"/></g></g><g data-contact="1" transform="translate(46 46)"><circle class="contact-shape" r="16" fill="#ccece8" stroke="#056e68" stroke-width="1.45"/><text class="t" fill="#102b44" font-size="15">1</text></g><g data-contact="2" transform="translate(-46 46)"><circle class="contact-shape" r="16" fill="#ccece8" stroke="#056e68" stroke-width="1.45"/><text class="t" fill="#102b44" font-size="15">2</text></g><g data-contact="3" transform="translate(-46 -46)"><circle class="contact-shape" r="16" fill="#ccece8" stroke="#056e68" stroke-width="1.45"/><text class="t" fill="#102b44" font-size="15">3</text></g><g data-contact="4" transform="translate(46 -46)"><circle class="contact-shape" r="16" fill="#ccece8" stroke="#056e68" stroke-width="1.45"/><text class="t" fill="#102b44" font-size="15">4</text></g><text x="0" y="146" class="t" fill="#334d66" font-size="10.14">M12-A 4-PIN · 4 contacts · SCHEMATIC / NOT TO SCALE</text></svg><figcaption>Rear view, mirrored</figcaption></figure></div>
+<p>With a DC sensor, pin 1 is usually plus and pin 3 is usually minus. Check the label on the sensor for the outputs on pins 2 and 4.</p>
+<h2>Usual wire colors</h2>
+<div class="scroll"><table><thead><tr><th>Pin</th><th>A-coded, 4 or 5 pins</th><th>A-coded, 8 pins</th><th>D-coded, PROFINET</th></tr></thead><tbody>
+<tr><td>1</td><td>Brown</td><td>White</td><td>Yellow, TD+</td></tr>
+<tr><td>2</td><td>White</td><td>Brown</td><td>White, RD+</td></tr>
+<tr><td>3</td><td>Blue</td><td>Green</td><td>Orange, TD−</td></tr>
+<tr><td>4</td><td>Black</td><td>Yellow</td><td>Blue, RD−</td></tr>
+<tr><td>5</td><td>Gray</td><td>Gray</td><td></td></tr>
+<tr><td>6</td><td></td><td>Pink</td><td></td></tr>
+<tr><td>7</td><td></td><td>Blue</td><td></td></tr>
+<tr><td>8</td><td></td><td>Red</td><td></td></tr>
+</tbody></table></div>
+<p>Pins 1 and 2 swap colors between the 5-pin and 8-pin cables, so do not assume brown is always pin 1.</p>
+<h2>M8 and 7/8 inch</h2>
+<p><a href="/connectors/m8-3-pin">M8 3-PIN</a> and <a href="/connectors/m8-4-pin">M8 4-PIN</a> are the smaller versions for tight spaces. The 7/8 inch size carries machine power. Its 3-pin and 4-pin types exist with two numbering systems, US (<a href="/connectors/7-8-16-3-pin">7/8-16 3-PIN</a>) and European (<a href="/connectors/7-8-16-3-pin-eu">7/8-16 3-PIN EU</a>). On the 3-pin type, the ground is pin 1 in the US system and pin 2 in the European one. Check the wire colors before you connect anything.</p>
+<h2>Sources</h2>
+<ul><li>Phoenix Contact catalog, pin assignments and wire colors, pages 44 to 47</li><li>TE Connectivity M12 L-coded and Lumberg Automation M12 K-coded sheets</li><li>Belden and Lumberg Automation catalog, 7/8 inch pin assignments</li><li>Murrelektronik M12 white paper, for typical ratings</li></ul>
+</article>
+</main>
+<footer class="wrap foot">Reference drawings, not wiring instructions. Check the current detail sheet and the actual part before you wire or inspect anything.</footer>
+</body>
+</html>

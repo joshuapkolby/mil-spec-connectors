@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Identify a JST or Molex connector by pin spacing</title>
+<meta name="description" content="How to measure pin spacing and tell apart JST PH, XH, SH, GH, ZH, EH and VH, Molex KK, PicoBlade, Micro-Fit and Mini-Fit Jr., and 0.1 inch headers.">
+<link rel="canonical" href="https://mil-spec-connectors.joshuakolby.workers.dev/guides/identify-wire-to-board-connector">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="stylesheet" href="/pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mil-spec-connectors.joshuakolby.workers.dev/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://mil-spec-connectors.joshuakolby.workers.dev/guides/"},{"@type":"ListItem","position":3,"name":"Identify a JST or Molex connector by pin spacing","item":"https://mil-spec-connectors.joshuakolby.workers.dev/guides/identify-wire-to-board-connector"}]}</script>
+</head>
+<body>
+<header class="mast"><div class="wrap"><a class="home" href="/">Electronic Connector Type Assistant</a><nav aria-label="Site"><a href="/">Look up a part</a><a href="/connectors/">All connector pages</a><a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <span>Identify a JST or Molex connector by pin spacing</span></nav>
+<article class="card guide"><h1>Identify a JST or Molex connector by pin spacing</h1><p class="lead">Most small plastic plugs on circuit boards look alike. The spacing between the pins, called the pitch, narrows it down faster than anything else.</p>
+<h2>Measure the spacing</h2>
+<ol>
+<li>Unplug the connector and look at the pins in the board header.</li>
+<li>Measure from the center of the first pin to the center of the last pin in one row.</li>
+<li>Divide by the number of pins in that row minus one.</li>
+</ol>
+<p>For example, a 6-pin header that measures 10 mm from the first pin to the last has 5 gaps, so the spacing is 2 mm. Measuring the whole row is better than measuring one gap, because it spreads out the error.</p>
+<p>The <a href="/">viewer</a> does this for you. Open “Help me identify a connector” and enter what you counted and measured.</p>
+<h2>Spacing chart</h2>
+<div class="scroll"><table><thead><tr><th>Spacing</th><th>Rows</th><th>Family</th><th>What to look for</th><th>Example</th></tr></thead><tbody>
+<tr><td>1.0 mm</td><td>1</td><td>JST SH</td><td>Very small, surface mount</td><td><a href="/connectors/jst-sh-4-pin">JST SH 4-PIN</a></td></tr>
+<tr><td>1.25 mm</td><td>1</td><td>JST GH</td><td>Has a positive lock</td><td><a href="/connectors/jst-gh-6-pin">JST GH 6-PIN</a></td></tr>
+<tr><td>1.25 mm</td><td>1</td><td>Molex PicoBlade</td><td>No positive lock</td><td><a href="/connectors/molex-picoblade-4-pin">MOLEX PICOBLADE 4-PIN</a></td></tr>
+<tr><td>1.5 mm</td><td>1</td><td>JST ZH</td><td>Like a smaller PH</td><td><a href="/connectors/jst-zh-4-pin">JST ZH 4-PIN</a></td></tr>
+<tr><td>2.0 mm</td><td>1</td><td>JST PH</td><td>One wide window in the header wall</td><td><a href="/connectors/jst-ph-4-pin">JST PH 4-PIN</a></td></tr>
+<tr><td>2.5 mm</td><td>1</td><td>JST XH</td><td>Two slots in one header wall</td><td><a href="/connectors/jst-xh-4-pin">JST XH 4-PIN</a></td></tr>
+<tr><td>2.5 mm</td><td>1</td><td>JST EH</td><td>Low, thin header</td><td><a href="/connectors/jst-eh-4-pin">JST EH 4-PIN</a></td></tr>
+<tr><td>2.54 mm</td><td>1</td><td>Molex KK 254</td><td>One tall wall behind the pins</td><td><a href="/connectors/molex-kk-254-4-pin">MOLEX KK 254 4-PIN</a></td></tr>
+<tr><td>2.54 mm</td><td>1 or 2</td><td>Pin headers and ribbon cable</td><td>Square pins, open or in a plain box</td><td><a href="/connectors/pin-header-1x4">PIN HEADER 1X4</a>, <a href="/connectors/idc-header-2x5">IDC HEADER 2X5</a></td></tr>
+<tr><td>3.0 mm</td><td>1 or 2</td><td>Molex Micro-Fit 3.0</td><td>A separate cell for each pin, with a latch</td><td><a href="/connectors/micro-fit-3-0-4-pin">MICRO-FIT 3.0 4-PIN</a></td></tr>
+<tr><td>3.96 mm</td><td>1</td><td>JST VH</td><td>Large, with a tall lock wall</td><td><a href="/connectors/jst-vh-3-pin">JST VH 3-PIN</a></td></tr>
+<tr><td>3.96 mm</td><td>1</td><td>Molex KK 396</td><td>Like KK 254, but wider</td><td><a href="/connectors/molex-kk-396-4-pin">MOLEX KK 396 4-PIN</a></td></tr>
+<tr><td>4.2 mm</td><td>2</td><td>Molex Mini-Fit Jr.</td><td>The PC power connector type</td><td><a href="/connectors/mini-fit-jr-8-pin">MINI-FIT JR 8-PIN</a></td></tr>
+</tbody></table></div>
+<h2>Same spacing, different connector</h2>
+<p>Three pairs cause most mistakes: GH and PicoBlade at 1.25 mm, XH and EH at 2.5 mm, and VH and KK 396 at 3.96 mm. The halves of different families are not made to mate. Compare the shape of the header and the lock before you order.</p>
+<p>JST XH at 2.5 mm and Molex KK at 2.54 mm are also easy to mix up. Over 10 pins the difference is only about 0.4 mm, so use the shape and not the ruler.</p>
+<h2>Find pin 1</h2>
+<p>These pages show where the maker counts from. The plug you hold is the mirror image of the header on the board. Here is JST PH with four pins, with the header on the left and the view from behind on the right.</p>
+<div class="faces"><figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="front-title front-desc" class="wide " viewBox="-180 -85 360 174"><title id="front-title">JST PH 4-PIN — board header mating face</title><desc id="front-desc">JST PH series catalog sheet. 4 positions. Schematic, not to scale. Common on small batteries and hobby boards. The header has one wide open window. The window is at the top here. The signals depend on the equipment.  Verify against the controlling drawing.</desc><text x="0" y="-68" class="t" fill="#334d66" font-size="13" letter-spacing=".9">BOARD HEADER MATING FACE</text><g data-connector-body="true"><g><rect x="-88" y="-34" width="176" height="68" rx="6" fill="#d6e2ee" stroke="#365672" stroke-width="2.5"/><rect x="-78" y="-24" width="156" height="48" rx="3" fill="#f7fbff" stroke="#365672" stroke-width="2"/><rect x="-39.6" y="-36" width="79.2" height="14" rx="2" fill="#f7fbff" stroke="#365672" stroke-width="1.6"/></g></g><g data-contact="1" transform="translate(-54 0)"><title>Contact 1 · Position 1</title><circle class="contact-shape" r="15.48" fill="#ccece8" stroke="#056e68" stroke-width="1.45"/><text class="t" fill="#102b44" font-size="15">1</text></g><g data-contact="2" transform="translate(-18 0)"><title>Contact 2 · Position 2</title><circle class="contact-shape" r="15.48" fill="#ccece8" stroke="#056e68" stroke-width="1.45"/><text class="t" fill="#102b44" font-size="15">2</text></g><g data-contact="3" transform="translate(18 0)"><title>Contact 3 · Position 3</title><circle class="contact-shape" r="15.48" fill="#ccece8" stroke="#056e68" stroke-width="1.45"/><text class="t" fill="#102b44" font-size="15">3</text></g><g data-contact="4" transform="translate(54 0)"><title>Contact 4 · Position 4</title><circle class="contact-shape" r="15.48" fill="#ccece8" stroke="#056e68" stroke-width="1.45"/><text class="t" fill="#102b44" font-size="15">4</text></g><text x="0" y="70" class="t" fill="#334d66" font-size="9.94">JST PH 4-PIN · 4 contacts · SCHEMATIC / NOT TO SCALE</text></svg><figcaption>Mating face</figcaption></figure><figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rear-title rear-desc" class="wide " viewBox="-180 -85 360 174"><title id="rear-title">JST PH 4-PIN — board header rear view (mirrored)</title><desc id="rear-desc">JST PH series catalog sheet. 4 positions. Schematic, not to scale. Common on small batteries and hobby boards. The header has one wide open window. The window is at the top here. The signals depend on the equipment.  Verify against the controlling drawing.</desc><text x="0" y="-68" class="t" fill="#334d66" font-size="13" letter-spacing=".9">BOARD HEADER REAR VIEW (MIRRORED)</text><g data-connector-body="true"><g transform="scale(-1 1)"><rect x="-88" y="-34" width="176" height="68" rx="6" fill="#d6e2ee" stroke="#365672" stroke-width="2.5"/><rect x="-78" y="-24" width="156" height="48" rx="3" fill="#f7fbff" stroke="#365672" stroke-width="2"/><rect x="-39.6" y="-36" width="79.2" height="14" rx="2" fill="#f7fbff" stroke="#365672" stroke-width="1.6"/></g></g><g data-contact="1" transform="translate(54 0)"><circle class="contact-shape" r="15.48" fill="#ccece8" stroke="#056e68" stroke-width="1.45"/><text class="t" fill="#102b44" font-size="15">1</text></g><g data-contact="2" transform="translate(18 0)"><circle class="contact-shape" r="15.48" fill="#ccece8" stroke="#056e68" stroke-width="1.45"/><text class="t" fill="#102b44" font-size="15">2</text></g><g data-contact="3" transform="translate(-18 0)"><circle class="contact-shape" r="15.48" fill="#ccece8" stroke="#056e68" stroke-width="1.45"/><text class="t" fill="#102b44" font-size="15">3</text></g><g data-contact="4" transform="translate(-54 0)"><circle class="contact-shape" r="15.48" fill="#ccece8" stroke="#056e68" stroke-width="1.45"/><text class="t" fill="#102b44" font-size="15">4</text></g><text x="0" y="70" class="t" fill="#334d66" font-size="9.94">JST PH 4-PIN · 4 contacts · SCHEMATIC / NOT TO SCALE</text></svg><figcaption>Rear view, mirrored</figcaption></figure></div>
+<p>The number tells you the position only. Two products can use the same connector with power and ground swapped, so check with a meter before you connect a battery.</p>
+<h2>Sources</h2>
+<ul><li>JST catalog sheets for the PH, XH, SH, GH, ZH, EH and VH series</li><li>Molex drawings for KK 6410, Micro-Fit 43045 and Mini-Fit Jr. 5566</li><li>KiCad footprint library</li></ul>
+</article>
+</main>
+<footer class="wrap foot">Reference drawings, not wiring instructions. Check the current detail sheet and the actual part before you wire or inspect anything.</footer>
+</body>
+</html>

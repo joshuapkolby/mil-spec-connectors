@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Power plugs and cords: NEMA and IEC 60320 types</title>
+<meta name="description" content="Tell a C13 from a C15 or C19, read a NEMA number such as 5-20R or L14-30P, and see which blade is hot, neutral and ground on each type.">
+<link rel="canonical" href="https://mil-spec-connectors.joshuakolby.workers.dev/guides/power-plugs-nema-iec">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="stylesheet" href="/pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mil-spec-connectors.joshuakolby.workers.dev/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://mil-spec-connectors.joshuakolby.workers.dev/guides/"},{"@type":"ListItem","position":3,"name":"Power plugs and cords: NEMA and IEC 60320 types","item":"https://mil-spec-connectors.joshuakolby.workers.dev/guides/power-plugs-nema-iec"}]}</script>
+</head>
+<body>
+<header class="mast"><div class="wrap"><a class="home" href="/">Electronic Connector Type Assistant</a><nav aria-label="Site"><a href="/">Look up a part</a><a href="/connectors/">All connector pages</a><a href="/guides/">Guides</a></nav></div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <span>Power plugs and cords: NEMA and IEC 60320 types</span></nav>
+<article class="card guide"><h1>Power plugs and cords: NEMA and IEC 60320 types</h1><p class="lead">Two systems cover most equipment power in North America. IEC 60320 covers the cord end that goes into the equipment. NEMA covers the end that goes into the wall.</p>
+<h2>IEC cord connectors</h2>
+<p>Odd numbers are the connector on the cord. The next even number is the matching inlet on the equipment.</p>
+<div class="scroll"><table><thead><tr><th>Cord</th><th>Inlet</th><th>Rated</th><th>Where you see it</th></tr></thead><tbody>
+<tr><td><a href="/connectors/iec-c5">IEC C5</a></td><td><a href="/connectors/iec-c6">IEC C6</a></td><td>2.5 A</td><td>Laptop supplies, cloverleaf shape</td></tr>
+<tr><td><a href="/connectors/iec-c7">IEC C7</a></td><td><a href="/connectors/iec-c8">IEC C8</a></td><td>2.5 A</td><td>Small electronics, figure-8 shape, no earth</td></tr>
+<tr><td><a href="/connectors/iec-c13">IEC C13</a></td><td><a href="/connectors/iec-c14">IEC C14</a></td><td>10 A</td><td>Computers, monitors and instruments</td></tr>
+<tr><td><a href="/connectors/iec-c15">IEC C15</a></td><td><a href="/connectors/iec-c16">IEC C16</a></td><td>10 A</td><td>Hot equipment, with one extra notch</td></tr>
+<tr><td><a href="/connectors/iec-c19">IEC C19</a></td><td><a href="/connectors/iec-c20">IEC C20</a></td><td>16 A</td><td>Servers, UPS units and rack power strips</td></tr>
+</tbody></table></div>
+<p>These are the international ratings at 250 V. North American ratings can be higher, so read the marks on the part.</p>
+<p>On the cord connector, look into the holes with earth at the top. Line is at the lower right and neutral is at the lower left. The inlet is the mirror image.</p>
+<h2>Read a NEMA number</h2>
+<p class="big">L 14 - 30 R</p>
+<ul><li><b>L:</b> locking. Twist to lock. No L means straight blades.</li><li><b>14:</b> the voltage and wiring type.</li><li><b>30:</b> the current in amps.</li><li><b>R or P:</b> R is the receptacle and P is the plug.</li></ul>
+<div class="scroll"><table><thead><tr><th>Type</th><th>Voltage</th><th>Wires</th><th>Examples</th></tr></thead><tbody>
+<tr><td>1</td><td>125 V</td><td>Hot, neutral</td><td><a href="/connectors/nema-1-15r">NEMA 1-15R</a></td></tr>
+<tr><td>5</td><td>125 V</td><td>Hot, neutral, ground</td><td><a href="/connectors/nema-5-15r">NEMA 5-15R</a>, <a href="/connectors/nema-5-20r">NEMA 5-20R</a>, <a href="/connectors/nema-l5-30r">NEMA L5-30R</a></td></tr>
+<tr><td>6</td><td>250 V</td><td>Two hots, ground</td><td><a href="/connectors/nema-6-20r">NEMA 6-20R</a>, <a href="/connectors/nema-6-50r">NEMA 6-50R</a>, <a href="/connectors/nema-l6-30r">NEMA L6-30R</a></td></tr>
+<tr><td>10</td><td>125/250 V</td><td>Two hots, neutral, no ground</td><td><a href="/connectors/nema-10-30r">NEMA 10-30R</a>, <a href="/connectors/nema-10-50r">NEMA 10-50R</a></td></tr>
+<tr><td>14</td><td>125/250 V</td><td>Two hots, neutral, ground</td><td><a href="/connectors/nema-14-30r">NEMA 14-30R</a>, <a href="/connectors/nema-14-50r">NEMA 14-50R</a>, <a href="/connectors/nema-l14-30r">NEMA L14-30R</a></td></tr>
+<tr><td>15</td><td>250 V, 3-phase</td><td>Three hots, ground</td><td><a href="/connectors/nema-l15-20r">NEMA L15-20R</a>, <a href="/connectors/nema-l15-30r">NEMA L15-30R</a></td></tr>
+<tr><td>21</td><td>120/208 V, 3-phase</td><td>Three hots, neutral, ground</td><td><a href="/connectors/nema-l21-20r">NEMA L21-20R</a>, <a href="/connectors/nema-l21-30r">NEMA L21-30R</a></td></tr>
+</tbody></table></div>
+<h2>Which blade is which</h2>
+<p>On NEMA drawings, G is ground, W is neutral, and X, Y and Z are hot. Here is the common household outlet with the ground at the top. L marks the hot side.</p>
+<div class="faces"><figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="front-title front-desc" class="wide " viewBox="-180 -173 360 350"><title id="front-title">NEMA 5-15R — receptacle mating face</title><desc id="front-desc">Hubbell watertight wiring devices catalog, pages 4 and 5. 3 positions. Schematic, not to scale. The standard US and Canada household outlet. Drawn with the ground at the top. Outlets are often mounted the other way up. L is a label used here for the hot side.  Verify against the controlling drawing.</desc><text x="0" y="-156" class="t" fill="#334d66" font-size="13" letter-spacing=".9">RECEPTACLE MATING FACE</text><g data-connector-body="true"><g><circle cx="0" cy="0" r="134" fill="#d6e2ee" stroke="#365672" stroke-width="2.2"/><circle cx="0" cy="0" r="124" fill="#f7fbff" stroke="#365672" stroke-width="2.2"/><path transform="translate(0 -72)" d="M -13 -13 H 13 V 2 A 13 13 0 0 1 -13 2 Z" fill="#fff" stroke="#365672" stroke-width="2"/><rect x="-8" y="-26" width="16" height="52" rx="2" transform="translate(-50 14) rotate(0)" fill="#fff" stroke="#365672" stroke-width="2"/><rect x="-8" y="-33" width="16" height="66" rx="2" transform="translate(50 14) rotate(0)" fill="#fff" stroke="#365672" stroke-width="2"/></g></g><g data-contact="G" transform="translate(0 -72)"><title>Contact G · Equipment ground, green</title><circle class="contact-shape" r="10.88" fill="#fff" stroke="#365672" stroke-width="1.45"/><text class="t" fill="#102b44" font-size="14.8">G</text></g><g data-contact="L" transform="translate(-50 14)"><title>Contact L · Hot (line)</title><circle class="contact-shape" r="10.88" fill="#fff" stroke="#365672" stroke-width="1.45"/><text class="t" fill="#102b44" font-size="14.8">L</text></g><g data-contact="W" transform="translate(50 14)"><title>Contact W · Neutral, white</title><circle class="contact-shape" r="10.88" fill="#fff" stroke="#365672" stroke-width="1.45"/><text class="t" fill="#102b44" font-size="14.8">W</text></g><text x="0" y="158" class="t" fill="#334d66" font-size="10.34">NEMA 5-15R · 3 contacts · SCHEMATIC / NOT TO SCALE</text></svg><figcaption>Mating face</figcaption></figure><figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rear-title rear-desc" class="wide " viewBox="-180 -173 360 350"><title id="rear-title">NEMA 5-15R — receptacle rear view (mirrored)</title><desc id="rear-desc">Hubbell watertight wiring devices catalog, pages 4 and 5. 3 positions. Schematic, not to scale. The standard US and Canada household outlet. Drawn with the ground at the top. Outlets are often mounted the other way up. L is a label used here for the hot side.  Verify against the controlling drawing.</desc><text x="0" y="-156" class="t" fill="#334d66" font-size="13" letter-spacing=".9">RECEPTACLE REAR VIEW (MIRRORED)</text><g data-connector-body="true"><g transform="scale(-1 1)"><circle cx="0" cy="0" r="134" fill="#d6e2ee" stroke="#365672" stroke-width="2.2"/><circle cx="0" cy="0" r="124" fill="#f7fbff" stroke="#365672" stroke-width="2.2"/><path transform="translate(0 -72)" d="M -13 -13 H 13 V 2 A 13 13 0 0 1 -13 2 Z" fill="#fff" stroke="#365672" stroke-width="2"/><rect x="-8" y="-26" width="16" height="52" rx="2" transform="translate(-50 14) rotate(0)" fill="#fff" stroke="#365672" stroke-width="2"/><rect x="-8" y="-33" width="16" height="66" rx="2" transform="translate(50 14) rotate(0)" fill="#fff" stroke="#365672" stroke-width="2"/></g></g><g data-contact="G" transform="translate(0 -72)"><circle class="contact-shape" r="10.88" fill="#fff" stroke="#365672" stroke-width="1.45"/><text class="t" fill="#102b44" font-size="14.8">G</text></g><g data-contact="L" transform="translate(50 14)"><circle class="contact-shape" r="10.88" fill="#fff" stroke="#365672" stroke-width="1.45"/><text class="t" fill="#102b44" font-size="14.8">L</text></g><g data-contact="W" transform="translate(-50 14)"><circle class="contact-shape" r="10.88" fill="#fff" stroke="#365672" stroke-width="1.45"/><text class="t" fill="#102b44" font-size="14.8">W</text></g><text x="0" y="158" class="t" fill="#334d66" font-size="10.34">NEMA 5-15R · 3 contacts · SCHEMATIC / NOT TO SCALE</text></svg><figcaption>Rear view, mirrored</figcaption></figure></div>
+<p>Wall outlets are often mounted with the ground at the bottom, which puts neutral at the upper left. Work from the ground and the wider neutral slot, not from left and right.</p>
+<p class="notice">Mains wiring can kill. Turn off and lock out the power, test that it is dead, and follow your local electrical code. If you are not trained for this work, hire an electrician.</p>
+<h2>Sources</h2>
+<ul><li>IEC 60320-1, clause 8.6, contact positions</li><li>Hubbell straight blade and watertight wiring device catalogs</li><li>Wikipedia, NEMA connector and IEC 60320 articles, for typical uses</li></ul>
+</article>
+</main>
+<footer class="wrap foot">Reference drawings, not wiring instructions. Check the current detail sheet and the actual part before you wire or inspect anything.</footer>
+</body>
+</html>
