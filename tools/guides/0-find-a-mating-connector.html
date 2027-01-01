@@ -1,0 +1,53 @@
+<!--
+title: How to find a mating connector part number
+desc: Turn any D38999, MS, M83723, Micro-D or D-Sub part number into the part number of its mating half, with tables of which sheets mate.
+-->
+<p class="lead">Two connectors mate when they have the same series, shell size, contact arrangement and key position. One is a plug and the other is a receptacle. One has pins and the other has sockets.</p>
+<p class="actions"><a class="button" href="/#mate=">Open the mating connector finder</a></p>
+<p>Type the number you have, and the finder gives the numbers of the other half with seller links. The rest of this page shows how to do it by hand.</p>
+<h2>An example</h2>
+<p>You have {{pn:D38999/26WC35SN}}, a cable plug with sockets. Change two things:</p>
+<table><thead><tr><th>Piece</th><th>Your plug</th><th>Mating receptacle</th><th>What to do</th></tr></thead><tbody>
+<tr><td>Sheet</td><td>/26, plug</td><td>/24 jam nut, or /20 wall mount</td><td>Change</td></tr>
+<tr><td>Class</td><td>W</td><td>W</td><td>Keep, if the other sheet offers it</td></tr>
+<tr><td>Shell size</td><td>C</td><td>C</td><td>Keep</td></tr>
+<tr><td>Arrangement</td><td>35</td><td>35</td><td>Keep</td></tr>
+<tr><td>Contacts</td><td>S, sockets</td><td>P, pins</td><td>Change</td></tr>
+<tr><td>Key position</td><td>N</td><td>N</td><td>Keep</td></tr>
+</tbody></table>
+<p>The mating half is {{pn:D38999/24WC35PN}} for a panel with a jam nut, or {{pn:D38999/20WC35PN}} for a flange mount.</p>
+<h2>MIL-DTL-38999: which sheets mate</h2>
+<table><thead><tr><th>Series</th><th>Plugs</th><th>Receptacles</th></tr></thead><tbody>
+<tr><td>I, bayonet</td><td>MS27467</td><td>MS27466, MS27468, MS27496, MS27505, MS27656, and hermetic MS27469, MS27470, MS27471</td></tr>
+<tr><td>II, bayonet</td><td>MS27473, MS27484</td><td>MS27472, MS27474, MS27497, MS27499, MS27508, and hermetic MS27475 to MS27478</td></tr>
+<tr><td>III, threaded</td><td>D38999/26, and lanyard plugs /29, /30</td><td>D38999/20, /24, and hermetic /21, /23, /25, /27</td></tr>
+<tr><td>IV, breech lock</td><td>D38999/46, /47</td><td>D38999/40, /42, /44, /49, and hermetic /41, /43, /45, /48</td></tr>
+</tbody></table>
+<p>The four series do not mate with each other, even when the arrangement is the same. See <a href="/guides/38999-series-compared">38999 Series I, II, III and IV compared</a>.</p>
+<h2>Other military circular connectors</h2>
+<table><thead><tr><th>Specification</th><th>Plugs</th><th>Receptacles</th></tr></thead><tbody>
+<tr><td>MIL-DTL-26482 Series I</td><td>MS3116, MS3126</td><td>MS3110, MS3111, MS3112, MS3114, MS3120, MS3121, MS3122, MS3124</td></tr>
+<tr><td>MIL-DTL-26482 Series II</td><td>MS3475, MS3476</td><td>MS3470, MS3471, MS3472, MS3474</td></tr>
+<tr><td>MIL-DTL-5015, solder</td><td>MS3106, MS3107, MS3108</td><td>MS3100, MS3101, MS3102</td></tr>
+<tr><td>MIL-DTL-5015, rear release</td><td>MS3456, MS3459</td><td>MS3450, MS3451, MS3452, MS3454</td></tr>
+<tr><td>MIL-DTL-83723 Series III, bayonet</td><td>/75, /77 with sockets; /76, /78 with pins</td><td>/72, /74 with pins; /71, /73 with sockets</td></tr>
+<tr><td>MIL-DTL-83723 Series III, threaded</td><td>/86, /91, /95, /97 with sockets; /87, /92, /96 with pins</td><td>/83, /85 with pins; /82, /84 with sockets</td></tr>
+<tr><td>MIL-DTL-28840 shipboard</td><td>/16 and other plug sheets</td><td>/10, /11, /12, /14 and other receptacle sheets</td></tr>
+</tbody></table>
+<p>MIL-DTL-26482 Series I and Series II also mate with each other when all contacts are power contacts. For example, {{pn:MS3116E14-19S}} mates with {{pn:MS3112E14-19P}}, and {{pn:MS3476W14-19S}} mates with {{pn:MS3474W14-19P}}.</p>
+<h2>Micro-D, Nano-D and D-Sub</h2>
+<table><thead><tr><th>Specification</th><th>Pin plug</th><th>Socket receptacle</th></tr></thead><tbody>
+<tr><td>MIL-DTL-83513 Micro-D, metal shell</td><td>/1, /3</td><td>/2, /4</td></tr>
+<tr><td>MIL-DTL-83513 Micro-D, plastic shell</td><td>/6, /8</td><td>/7, /9</td></tr>
+<tr><td>MIL-DTL-32139 Nano-D</td><td>/1 single row, /3 dual row</td><td>/2 single row, /4 dual row</td></tr>
+<tr><td>MIL-DTL-24308 D-Sub</td><td>/3, /4</td><td>/1, /2</td></tr>
+</tbody></table>
+<p>Check the screws on these types too. If one half has jackscrews, the other half needs jackposts.</p>
+<h2>Before you order</h2>
+<ul>
+<li><b>Key position.</b> The key letter must be the same on both halves. An N plug does not fit an A receptacle.</li>
+<li><b>Class or finish.</b> Use the same finish on both halves where you can. Some sheets do not offer every class.</li>
+<li><b>Hermetic receptacles.</b> They mate with ordinary plugs, but their class letters are different from plug class letters.</li>
+<li><b>Contacts and backshells.</b> Some numbers leave out the contacts, and most leave out the backshell. Check what comes with the part.</li>
+<li><b>Availability.</b> A number that follows the rules is not always a part that is made. Ask the seller.</li>
+</ul>

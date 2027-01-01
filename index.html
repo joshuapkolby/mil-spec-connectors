@@ -22,6 +22,7 @@
 .pinbox{margin-top:13px;border:1px solid var(--line);border-radius:10px;padding:0 11px}.pinbox>summary{font-weight:750;padding:10px 0}.pinbox[open]{padding-bottom:11px}.pinbox .finder{margin-top:2px}.pin-n{margin-left:8px;color:var(--muted);font-weight:500;font-size:.84rem}#sigList{max-height:290px;overflow:auto;padding:3px;margin:6px -3px 0;position:relative;grid-template-columns:minmax(0,1fr)}#sigList .row{flex-wrap:nowrap}#sigList .row b{flex:none}#sigList .row[aria-pressed=true]{background:#fef3dc;border-color:#cc570f}@media print{.pinbox{border:0;padding:0}.pinbox>summary{display:none}#sigList{max-height:none;overflow:visible}}.sigs{margin-top:12px}.sigs .row b{min-width:3em}.xrow>div{min-width:0}.xrow{grid-template-columns:8.5rem minmax(0,1fr)}@media(max-width:640px){.xrow{grid-template-columns:minmax(0,1fr)}}.filters select,.filters input{max-width:100%}
 .needs{border-color:#8fc7c0;background:#f6fcfa}.needs .filters{align-items:end}.needs .filters input{width:8.5rem}.needs [data-need]{margin-top:4px}.need{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 14px;margin-top:10px}.need p{margin:5px 0;font-size:.9rem}.need-h{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}.need-h b{font-size:1.05rem;overflow-wrap:anywhere}.need-h span{color:var(--muted);font-size:.88rem}.need .need-warn{color:#7a4b00}.need .list{margin-top:8px}.needs #nAdd{margin:10px 0 14px}.need .list{align-items:center}.need-go{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
 .leftcol{display:grid;gap:16px;min-width:0}.online{padding:16px 18px}.online .buy-term{font-size:1.1rem;font-weight:700;overflow-wrap:anywhere}.shop{display:grid;grid-template-columns:8rem 1fr;gap:4px 12px;padding:8px 0;border-top:1px solid var(--line)}.shop>div{display:flex;flex-wrap:wrap;gap:4px 18px}.shop a{font-weight:700}.shop span{color:var(--muted);font-size:.9rem}#buyLinks{margin-top:8px}@media(max-width:760px){.needs .filters input,.needs .filters select{width:100%}}
+.needs .shop{margin-top:10px}.mate-must{margin-top:14px}.mate-must dl{margin:6px 0 0}.mate-same{margin-top:6px;font-size:.9rem}.mate-same summary{cursor:pointer;color:var(--accent);font-weight:700}#mateForm>ul{padding-left:1.2rem}#mateForm ul.hint li{margin:3px 0}#mStatus{font-size:.95rem;color:var(--ink)}
 @media print{.needs{display:none}}
 .nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:9px}.nav a{color:#a1e4db;font-weight:700}
 .src-bar{border-top:1px solid var(--line);padding:10px 16px;font-size:.85rem;overflow-wrap:anywhere}.src-bar p{color:var(--muted);margin:4px 0}.check{display:inline-block;margin-left:9px;border-radius:999px;padding:2px 9px;font-size:.76rem;font-weight:750;background:#fff0d7;color:#75500c}.check.yes{background:var(--soft);color:#005d55}
@@ -32,9 +33,10 @@
 </style>
 </head>
 <body>
-<header class="mast"><div class="wrap"><div class="brand"><svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2"/><path d="M20 4h8v8h-8z" fill="currentColor"/><circle cx="17" cy="20" r="2.6" fill="currentColor"/><circle cx="31" cy="20" r="2.6" fill="currentColor"/><circle cx="17" cy="31" r="2.6" fill="currentColor"/><circle cx="31" cy="31" r="2.6" fill="currentColor"/><circle cx="24" cy="25.5" r="2.6" fill="currentColor"/></svg><div><div class="eyebrow">Electrical connector reference</div><h1>Electronic Connector Type Assistant</h1><p>Look up a connector for its mating-face diagram or source drawing. Labeled maps support mirrored rear views. The viewer flags diagrams with unverified contact positions.</p><nav class="nav" aria-label="Site"><a href="/connectors/">All connector pages</a><a href="/guides/">Guides</a></nav></div></div><span class="build">VIEWER / V3.2</span></div></header>
+<header class="mast"><div class="wrap"><div class="brand"><svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2"/><path d="M20 4h8v8h-8z" fill="currentColor"/><circle cx="17" cy="20" r="2.6" fill="currentColor"/><circle cx="31" cy="20" r="2.6" fill="currentColor"/><circle cx="17" cy="31" r="2.6" fill="currentColor"/><circle cx="31" cy="31" r="2.6" fill="currentColor"/><circle cx="24" cy="25.5" r="2.6" fill="currentColor"/></svg><div><div class="eyebrow">Electrical connector reference</div><h1>Electronic Connector Type Assistant</h1><p>Look up a connector for its mating-face diagram or source drawing. Labeled maps support mirrored rear views. The viewer flags diagrams with unverified contact positions.</p><nav class="nav" aria-label="Site"><a href="/connectors/">All connector pages</a><a href="/guides/">Guides</a></nav></div></div><span class="build">VIEWER / V3.3</span></div></header>
 <main class="wrap">
-<section class="card query" aria-labelledby="qtitle"><div class="section-label" id="qtitle">01 / Lookup</div><form id="lookup"><label for="part">Part number, insert code or keyword</label><div class="input-row"><input id="part" type="text" maxlength="80" value="D38999/26WC35SN" placeholder="Part number, insert code or keyword" autocomplete="off" spellcheck="false" autocapitalize="characters"><button id="showLayout" class="primary" type="submit">Show layout</button></div></form><div id="suggest" class="suggest" aria-label="Matching connectors" hidden></div><p class="hint">Type a part number, an insert code such as C35, or words such as “jam nut”, “Glenair” or “micro-d”. Matches appear as you type.</p><details class="arrdrop needs" id="needsBox"><summary>Find a connector for your cable</summary><form class="inside" id="needs"><div class="filters"><label>What does the cable carry? <select id="nType"><option value="wires">Power or signal wires</option><option value="rf">Radio or video coax</option><option value="fiber">Fiber optic</option><option value="port">USB, display, network, audio or serial</option></select></label></div>
+<section class="card query" aria-labelledby="qtitle"><div class="section-label" id="qtitle">01 / Lookup</div><form id="lookup"><label for="part">Part number, insert code or keyword</label><div class="input-row"><input id="part" type="text" maxlength="80" value="D38999/26WC35SN" placeholder="Part number, insert code or keyword" autocomplete="off" spellcheck="false" autocapitalize="characters"><button id="showLayout" class="primary" type="submit">Show layout</button></div></form><div id="suggest" class="suggest" aria-label="Matching connectors" hidden></div><p class="hint">Type a part number, an insert code such as C35, or words such as “jam nut”, “Glenair” or “micro-d”. Matches appear as you type.</p><details class="arrdrop needs" id="mateBox"><summary>Find the mating connector</summary><form class="inside" id="mateForm"><label for="mPart">Part number you have</label><div class="input-row"><input id="mPart" type="text" maxlength="80" placeholder="For example D38999/26WC35SN" autocomplete="off" spellcheck="false" autocapitalize="characters"><button class="primary" type="submit">Find mate</button></div><p class="hint" id="mStatus" role="status" aria-live="polite"></p><div id="mOut"></div><p class="hint">A suggested number follows the numbering rules. It is not always a part that is made, so confirm it with the seller and the detail sheet.</p></form></details>
+<details class="arrdrop needs" id="needsBox"><summary>Find a connector for your cable</summary><form class="inside" id="needs"><div class="filters"><label>What does the cable carry? <select id="nType"><option value="wires">Power or signal wires</option><option value="rf">Radio or video coax</option><option value="fiber">Fiber optic</option><option value="port">USB, display, network, audio or serial</option></select></label></div>
 <div data-need="wires"><div id="nGroups"></div><button class="btn" type="button" id="nAdd">Add another wire size</button><div class="filters"><label>Voltage <input id="nVolts" type="number" min="0" step="any" inputmode="decimal" placeholder="Optional"></label><label>AC or DC <select id="nDc"><option value="dc">DC</option><option value="ac">AC</option></select></label><label>Where is it used? <select id="nEnv"><option value="">Any place</option><option value="wet">Outdoors, wet or in a vehicle</option><option value="air">Aircraft or strong vibration</option><option value="ship">On a ship</option></select></label><label>Shape <select id="nShape"><option value="">Any shape</option><option value="c">Round</option><option value="r">Rectangular</option></select></label><label>How it locks <select id="nCpl"><option value="">Any lock</option><option value="threaded">Threaded</option><option value="bayonet">Bayonet (quarter turn)</option><option value="push-pull">Push-pull</option><option value="screws">Small screws</option></select></label><label>I need the <select id="nMount"><option value="plug">Cable plug</option><option value="jam">Panel side, jam nut</option><option value="flange">Panel side, flange</option></select></label><label>Contacts <select id="nSex"><option value="S">Sockets</option><option value="P">Pins</option></select></label><label>Spare contacts <select id="nSpare"><option value="any">Any number</option><option value="0">None</option><option value="0.25">Up to 25%</option><option value="0.5">Up to 50%</option></select></label></div><p class="hint">The side that stays powered normally gets sockets, so live contacts are harder to touch.</p></div>
 <div data-need="rf" hidden><div class="filters"><label>Highest frequency (GHz) <input id="nFreq" type="number" min="0" step="any" inputmode="decimal" placeholder="Optional"></label><label>Impedance <select id="nOhm"><option value="">Not sure</option><option value="50">50 Ω</option><option value="75">75 Ω</option></select></label><label>How it locks <select id="nRfCpl"><option value="">Any lock</option><option value="threaded">Threaded</option><option value="bayonet">Bayonet</option><option value="snap-on">Snap-on</option></select></label></div></div>
 <div data-need="fiber" hidden><div class="filters"><label>Number of fibers <input id="nFib" type="number" min="1" max="32" inputmode="numeric" value="2"></label><label>I need the <select id="nFibMount"><option value="plug">Cable plug</option><option value="jam">Panel side, jam nut</option><option value="flange">Panel side, flange</option></select></label></div></div>
@@ -45,7 +47,7 @@
 <noscript><p class="notice">The sample drawing below is static. Download this HTML file and open it in a browser with JavaScript enabled to use lookup and export.</p></noscript></section>
 <div class="workspace"><div class="leftcol">
 <section class="card" aria-labelledby="rtitle"><div class="card-head"><div><div class="section-label">02 / Diagram</div><h2 id="rtitle" class="code">D38999/26WC35SN</h2></div><span class="tag" id="badge">Schematic SVG</span></div>
-<div class="toolbar"><label for="side">View <select id="side" disabled><option value="front">Mating face</option><option value="rear">Rear view (mirrored)</option></select></label><label><input id="labels" type="checkbox" checked disabled> <span id="labelsText">Contact IDs</span></label><button type="button" id="zoom" class="btn" aria-pressed="false" disabled>Zoom in</button><button type="button" id="csvOut" class="btn push" disabled title="Contact IDs with X and Y, pin mating face">Save contact table</button><button type="button" id="export" class="btn" disabled>Save SVG</button><button type="button" id="sheetOut" class="btn" disabled title="One page with both views, the pin table and part details">Print sheet</button></div>
+<div class="toolbar"><label for="side">View <select id="side" disabled><option value="front">Mating face</option><option value="rear">Rear view (mirrored)</option></select></label><label><input id="labels" type="checkbox" checked disabled> <span id="labelsText">Contact IDs</span></label><button type="button" id="zoom" class="btn" aria-pressed="false" disabled>Zoom in</button><button type="button" id="mateGo" class="btn" title="Find the connector that mates with this one">Find mate</button><button type="button" id="csvOut" class="btn push" disabled title="Contact IDs with X and Y, pin mating face">Save contact table</button><button type="button" id="export" class="btn" disabled>Save SVG</button><button type="button" id="sheetOut" class="btn" disabled title="One page with both views, the pin table and part details">Print sheet</button></div>
 <div class="stage" id="stage"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-title diagram-desc" class="" viewBox="-228 -219 456 443"><title id="diagram-title">D38999/26WC35SN — socket mating face</title><desc id="diagram-desc">MIL-STD-1560C w/Change 3, arrangement 13-35, page 35. Drawn from the contact coordinate table (pin mating face).. 22 positions. Schematic, not to scale.   Verify against the controlling drawing.</desc><text x="0" y="-199" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', monospace" font-weight="700" fill="#334d66" font-size="10" letter-spacing=".9">SOCKET MATING FACE</text><g data-connector-body="true"><circle r="172" fill="#d6e2ee" stroke="#365672" stroke-width="2.5"/><circle r="162" fill="#e3eef7" stroke="#8da7bf" stroke-width="1.6"/><circle r="150" fill="#f7fbff" stroke="#365672" stroke-width="2.2"/><path d="M -9 -162 H 9 V -150 H -9 Z" fill="#00726c" stroke="#004c52" stroke-width="1.2"/><path class="minor-key" transform="rotate(95)" d="M -4 -162 H 4 V -150 H -4 Z" fill="#63839e" stroke="#365672" stroke-width="1"><title>Minor key/keyway marker</title></path><path class="minor-key" transform="rotate(141)" d="M -4 -162 H 4 V -150 H -4 Z" fill="#63839e" stroke="#365672" stroke-width="1"><title>Minor key/keyway marker</title></path><path class="minor-key" transform="rotate(208)" d="M -4 -162 H 4 V -150 H -4 Z" fill="#63839e" stroke="#365672" stroke-width="1"><title>Minor key/keyway marker</title></path><path class="minor-key" transform="rotate(236)" d="M -4 -162 H 4 V -150 H -4 Z" fill="#63839e" stroke="#365672" stroke-width="1"><title>Minor key/keyway marker</title></path></g><g data-contact="1" transform="translate(-24.89 -108.98)"><title>Contact 1 · size #22D</title><circle class="contact-shape" r="12" fill="#fff" stroke="#365672" stroke-width="1.45"/><text text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', monospace" font-weight="700" fill="#102b44" font-size="15" pointer-events="none">1</text></g><g data-contact="2" transform="translate(-69.7 -87.41)"><title>Contact 2 · size #22D</title><circle class="contact-shape" r="12" fill="#fff" stroke="#365672" stroke-width="1.45"/><text text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', monospace" font-weight="700" fill="#102b44" font-size="15" pointer-events="none">2</text></g><g data-contact="3" transform="translate(-100.68 -48.68)"><title>Contact 3 · size #22D</title><circle class="contact-shape" r="12" fill="#fff" stroke="#365672" stroke-width="1.45"/><text text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', monospace" font-weight="700" fill="#102b44" font-size="15" pointer-events="none">3</text></g><g data-contact="4" transform="translate(-112.3 0)"><title>Contact 4 · size #22D</title><circle class="contact-shape" r="12" fill="#fff" stroke="#365672" stroke-width="1.45"/><text text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', monospace" font-weight="700" fill="#102b44" font-size="15" pointer-events="none">4</text></g><g data-contact="5" transform="translate(-100.68 48.68)"><title>Contact 5 · size #22D</title><circle class="contact-shape" r="12" fill="#fff" stroke="#365672" stroke-width="1.45"/><text text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', monospace" font-weight="700" fill="#102b44" font-size="15" pointer-events="none">5</text></g><g data-contact="6" transform="translate(-69.7 87.41)"><title>Contact 6 · size #22D</title><circle class="contact-shape" r="12" fill="#fff" stroke="#365672" stroke-width="1.45"/><text text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', monospace" font-weight="700" fill="#102b44" font-size="15" pointer-events="none">6</text></g><g data-contact="7" transform="translate(-24.89 108.98)"><title>Contact 7 · size #22D</title><circle class="contact-shape" r="12" fill="#fff" stroke="#365672" stroke-width="1.45"/><text text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', monospace" font-weight="700" fill="#102b44" font-size="15" pointer-events="none">7</text></g><g data-contact="8" transform="translate(24.89 108.98)"><title>Contact 8 · size #22D</title><circle class="contact-shape" r="12" fill="#fff" stroke="#365672" stroke-width="1.45"/><text text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', monospace" font-weight="700" fill="#102b44" font-size="15" pointer-events="none">8</text></g><g data-contact="9" transform="translate(69.7 87.41)"><title>Contact 9 · size #22D</title><circle class="contact-shape" r="12" fill="#fff" stroke="#365672" stroke-width="1.45"/><text text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', monospace" font-weight="700" fill="#102b44" font-size="15" pointer-events="none">9</text></g><g data-contact="10" transform="translate(100.68 48.68)"><title>Contact 10 · size #22D</title><circle class="contact-shape" r="12" fill="#fff" stroke="#365672" stroke-width="1.45"/><text text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', monospace" font-weight="700" fill="#102b44" font-size="15" pointer-events="none">10</text></g><g data-contact="11" transform="translate(112.3 0)"><title>Contact 11 · size #22D</title><circle class="contact-shape" r="12" fill="#fff" stroke="#365672" stroke-width="1.45"/><text text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', monospace" font-weight="700" fill="#102b44" font-size="15" pointer-events="none">11</text></g><g data-contact="12" transform="translate(100.68 -48.68)"><title>Contact 12 · size #22D</title><circle class="contact-shape" r="12" fill="#fff" stroke="#365672" stroke-width="1.45"/><text text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', monospace" font-weight="700" fill="#102b44" font-size="15" pointer-events="none">12</text></g><g data-contact="13" transform="translate(69.7 -87.41)"><title>Contact 13 · size #22D</title><circle class="contact-shape" r="12" fill="#fff" stroke="#365672" stroke-width="1.45"/><text text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', monospace" font-weight="700" fill="#102b44" font-size="15" pointer-events="none">13</text></g><g data-contact="14" transform="translate(24.89 -108.98)"><title>Contact 14 · size #22D</title><circle class="contact-shape" r="12" fill="#fff" stroke="#365672" stroke-width="1.45"/><text text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', monospace" font-weight="700" fill="#102b44" font-size="15" pointer-events="none">14</text></g><g data-contact="15" transform="translate(-24.89 -59.19)"><title>Contact 15 · size #22D</title><circle class="contact-shape" r="12" fill="#fff" stroke="#365672" stroke-width="1.45"/><text text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', monospace" font-weight="700" fill="#102b44" font-size="15" pointer-events="none">15</text></g><g data-contact="16" transform="translate(-64.73 -14.38)"><title>Contact 16 · size #22D</title><circle class="contact-shape" r="12" fill="#fff" stroke="#365672" stroke-width="1.45"/><text text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', monospace" font-weight="700" fill="#102b44" font-size="15" pointer-events="none">16</text></g><g data-contact="17" transform="translate(-51.45 41.49)"><title>Contact 17 · size #22D</title><circle class="contact-shape" r="12" fill="#fff" stroke="#365672" stroke-width="1.45"/><text text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', monospace" font-weight="700" fill="#102b44" font-size="15" pointer-events="none">17</text></g><g data-contact="18" transform="translate(0 66.38)"><title>Contact 18 · size #22D</title><circle class="contact-shape" r="12" fill="#fff" stroke="#365672" stroke-width="1.45"/><text text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', monospace" font-weight="700" fill="#102b44" font-size="15" pointer-events="none">18</text></g><g data-contact="19" transform="translate(51.45 41.49)"><title>Contact 19 · size #22D</title><circle class="contact-shape" r="12" fill="#fff" stroke="#365672" stroke-width="1.45"/><text text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', monospace" font-weight="700" fill="#102b44" font-size="15" pointer-events="none">19</text></g><g data-contact="20" transform="translate(64.73 -14.38)"><title>Contact 20 · size #22D</title><circle class="contact-shape" r="12" fill="#fff" stroke="#365672" stroke-width="1.45"/><text text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', monospace" font-weight="700" fill="#102b44" font-size="15" pointer-events="none">20</text></g><g data-contact="21" transform="translate(24.89 -59.19)"><title>Contact 21 · size #22D</title><circle class="contact-shape" r="12" fill="#fff" stroke="#365672" stroke-width="1.45"/><text text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', monospace" font-weight="700" fill="#102b44" font-size="15" pointer-events="none">21</text></g><g data-contact="22" transform="translate(0 16.6)"><title>Contact 22 · size #22D</title><circle class="contact-shape" r="12" fill="#fff" stroke="#365672" stroke-width="1.45"/><text text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', monospace" font-weight="700" fill="#102b44" font-size="15" pointer-events="none">22</text></g><text x="0" y="204" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', monospace" font-weight="700" fill="#334d66" font-size="9">D38999/26WC35SN · C35 / 13-35 · SCHEMATIC / NOT TO SCALE</text></svg></div><p id="status" class="status" role="status" aria-live="polite">Mating face of socket insert. Shell and contact symbols are schematic.</p><div id="srcBar" class="src-bar" hidden></div><details id="xref" class="source-box" hidden><summary>Same configuration from other makers</summary><p class="hint">Matched on series, shell style, size, arrangement, contact gender, key and nearest finish. These are number formats, not proof of qualification, availability or exact equivalence. Amphenol pairs are inferred from matching style and class codes.</p><div id="xrefList"></div></details>
 <details id="sourceBox" class="source-box" hidden><summary>Source drawings (online)</summary><p id="sourceHint" class="hint"></p><div class="ref-controls"><select id="sourceChoice" aria-label="Source drawing or catalog"></select><button class="btn" id="sourceLoad" type="button">Show in viewer</button><button class="btn" id="sourceClose" type="button">Close preview</button><span id="sourceOpen"></span></div><p class="hint">Viewing a source requires internet access. Some makers do not allow their drawings to be shown inside this page, so those open in a new tab.</p><div id="sourceFrame"></div></details>
 <details id="traceBox" class="trace-box" hidden><summary>Trace contact positions from an image</summary><p class="hint">Crop the source to the mating face. Enter a contact ID, then click its center. Repeat for each contact, or leave the ID blank for an unlabeled trace. The image stays in this tab and is not included in the SVG.</p><div class="ref-controls"><input id="traceFile" type="file" accept="image/png,image/jpeg" aria-label="Cropped drawing of the mating face"><label>Next contact ID <input id="traceID" type="text" maxlength="6" placeholder="Optional" autocomplete="off" spellcheck="false" size="8"></label><label>Outline <select id="traceOutline"><option value="none">None</option><option value="round">Round crop</option><option value="rect">Rectangular crop</option></select></label><button class="btn" id="traceUndo" type="button" disabled>Undo point</button><button class="btn" id="traceSave" type="button" disabled>Save trace SVG</button></div><p id="traceStatus" class="hint" role="status" aria-live="polite"></p><div id="traceArea" class="trace-area" hidden><img id="tracePic" alt="Local reference crop for tracing"><div id="traceDots" class="trace-dots" aria-hidden="true"></div></div></details>
@@ -1363,10 +1365,6 @@ const eq389={
   ['TE DEUTSCH',c=>{const s=only({3470:50,3471:51,3472:58,3474:54,3475:57,3476:56},c.s),f=only({W:'-6117',L:'-1A',A:'-6116'},c.cl);return s&&f&&`AFD${s}-${c.z}-${c.n}${c.g}${c.p}${f}`;}],
   ['Conesys',c=>/^[AWL]$/.test(c.cl)&&`AE77${c.s[3]}${c.cl}${c.z}-${c.n}${c.g}${keyIf(c.p)}`]]
 };
-const mateSlots={III:{26:['20','24'],20:['26'],24:['26']},I:{27467:['27466','27468','27656','27505'],27466:['27467'],27468:['27467'],27656:['27467'],27505:['27467'],27496:['27467']},
- II:{27473:['27472','27474'],27484:['27472','27474'],27472:['27473','27484'],27474:['27473','27484'],27497:['27473','27484'],27499:['27473','27484'],27508:['27473','27484']},
- '264I':{},'264II':{3476:['3470','3472','3474'],3475:['3470','3472','3474'],3470:['3476'],3471:['3476'],3472:['3476'],3474:['3476']}};
-for(const b of ['311','312'])Object.assign(mateSlots['264I'],{[b+6]:[b+0,b+2,b+4],[b+0]:[b+6],[b+1]:[b+6],[b+2]:[b+6],[b+4]:[b+6]});
 function cxOf(q){
  if(q.cx||q.error)return q.cx||null;
  const id=q.title;let m;
@@ -1380,13 +1378,186 @@ function cxOf(q){
  if((m=/^MB1([013468])([AW])-?(\d{1,2})-(\d{1,2})([PS])([NWXYZ])?$/.exec(id)))return {f:'264II',s:String(aaMbStyles[m[1]]),cl:m[2],z:+m[3],n:+m[4],g:m[5],p:m[6]||'N',own:'Amphenol'};
  return null;
 }
+function sameRefs(q){
+ const c=cxOf(q);if(!c||!getLayout(q)&&q.rot!==null||c.f==='III'&&aaHdCounts[c.z]===c.n&&!layouts[codes[c.z]+c.n])return [];
+ return eq389[c.f].map(([mk,fn])=>[mk,fn(c)||null]).filter(([mk,v])=>v&&mk!==c.own);
+}
 function crossRefs(q){
- const c=cxOf(q);if(!c||!getLayout(q)&&q.rot!==null||c.f==='III'&&aaHdCounts[c.z]===c.n&&!layouts[codes[c.z]+c.n])return null;
- const gen=x=>eq389[c.f].map(([mk,fn])=>[mk,fn(x)||null]).filter(([,v])=>v);
- const same=gen(c).filter(([mk])=>mk!==c.own);
- const maker=eq389[c.f].find(([mk])=>mk===c.own)?.[1]||eq389[c.f][0][1];
- const mates=(mateSlots[c.f][c.s]||[]).map(s=>maker({...c,s,g:c.g==='P'?'S':'P'})).filter(Boolean);
+ const same=sameRefs(q),mates=mateOf(q).mates.filter(m=>!m.base).map(m=>m.code);
  return same.length||mates.length?{same,mates}:null;
+}
+// ---- Mating connector finder ----
+// Each row covers one numbering system: [pattern, other shell styles by this shell style]. The pattern's groups are
+// the text before the shell style, the shell style, the text up to the contact letter, the contact letter and the key letter.
+// Mating pairs for the military numbers come from the "mating connector" lists on the detail sheets.
+const pairStyles=(plugs,receptacles,plugPick,recPick)=>({...Object.fromEntries(plugs.split(' ').map(k=>[k,(recPick||receptacles).split(' ')])),...Object.fromEntries(receptacles.split(' ').map(k=>[k,(plugPick||plugs).split(' ')]))});
+const mateRows=[
+ [/^(KJ[AB])([0567])(T\d{1,2}[A-Z-]\d{1,2})([PSHJ])([A-EN])?/,pairStyles('6','7 0 5','6','7 0')],
+ [/^(KJL)([03567])([A-Z]\d{1,2}[A-Z-]\d{1,2})([PS])(?!S)([A-DN])?/,pairStyles('6','7 0 3 5','6','7 0 3')],
+ [/^(KJ)(G6|[023567])([A-Z]\d{1,2}[A-Z-]\d{1,2})([PS])([A-DN])?/,pairStyles('6 G6','7 0 2 3 5','6 G6','7 0 2')],
+ [/^(KPT|KPSE)(0[01267]|08|B)([A-Z]\d{1,2}-\d{1,2})([PS])([NWXYZ])?/,pairStyles('06 08','02 00 07 01 B','06 08','02 00 07')],
+ [/^(PV)(7[012456])([A-Z]\d{1,2}-\d{1,2})([PS])([NWXYZ])?/,pairStyles('76 75','74 70 72 71')],
+ [/^(CA)(310[01268])([EFR]W?(?:8S|10SL?|12S?|14S?|16S?|\d\d)-\d{1,3})([PS])([WXYZ])?B/,pairStyles('3106 3108','3102 3100 3101'),{tail:'B',fix:{3102:[/^F/,'E']}}],
+ [/^((?:C)?)(TVP?S?|PTVS?)(\d\d)([A-Z]{1,3}-?\d{1,2}-?\d{1,3})([PSHJ])([A-EN])?/,null,{tv:1}],
+ [/^(LJT)(?:[SN])?(00|01|02|06|07)([A-Z]{1,3}-?\d{1,2}-?\d{1,3})([PS])([A-DN])?/,pairStyles('06','07 00 01 02','06','07 00')],
+ [/^(JT)(?:[SN])?(00|01|02|06|07)([A-Z]{1,3}-?\d{1,2}-?\d{1,3})([PS])([A-DN])?/,pairStyles('06','07 00 01 02','06','07 00')],
+ [/^(PT)G?(00|01|02|06|07|08)((?:SE|CE|[A-Z])-?\d{1,2}-\d{1,2})([PS])([NWXYZ])?/,pairStyles('06 08','02 00 07 01','06 08','02 00 07')],
+ [/^(MB1)([013468])([A-Z]-?\d{1,2}-\d{1,2})([PS])([NWXYZ])?/,pairStyles('6 8','4 0 1 3')],
+ [/^(M[BT]3)([04678])([A-Z]-?\d{1,2}-\d{1,2})([PS])([N1-9Y])?/,pairStyles('6 7 8','4 0','6','4 0')],
+ [/^(97-?)(310[0-8])([AB]?-?[^-].*?-[0-9]+|[AB]?-?.+?)([PS])([WXYZ])?(?=\(|$)/,pairStyles('3106 3107 3108','3102 3100 3101','3106 3108','3102 3100 3101'),{fix:{3102:[/^B/,'A'],3100:[/^B/,'A'],3101:[/^B/,'A'],3108:[/^A/,'B']}}],
+ [/^(8D)([0157])(-?[LCSWTP]?\d{1,2}[A-Z]{1,2}\d\d)([PSHJAB])([A-EN])?/,pairStyles('5','7 0 1','5','7 0')],
+ [/^(8LT)(15|[012357])(-?\d{1,2}[A-Z]{1,2}\d{1,2})([PSAB])([A-DN])?/,pairStyles('5 15','7 0 1 2 3','5','7 0')],
+ [/^(8T)(1[56]|[0-7])(-?\d{1,2}[A-Z]{1,2}\d{1,2})([PSAB])([A-DN])?/,pairStyles('5 6 15 16','7 0 1 2 3 4','5 6','7 0')],
+ [/^(851-?)(00|01|02|06|07|08|36)([A-Z]{1,3}\d{1,2}-?\d{1,2})([PS])([NWXYZ]?(?:\d\d)?)/,pairStyles('06 08 36','02 00 07 01','06 08','02 00 07')],
+ [/^(DTS)(2[013-7])([A-Z]\d{1,2}-?\d{1,2})([PSHJAB])([A-EN])?/,pairStyles('26','24 20 21 23 25 27','26','24 20')],
+ [/^(ACT)(20|24|26)([JM][A-HJ]\d\d)([PSHJAB])([A-EN])?/,pairStyles('26','24 20')],
+ [/^(AFD)(5[014678])(-\d{1,2}-\d{1,2})([PS])([NWXYZ]?(?:-(?:1A|6117|6116))?)/,pairStyles('56 57','54 50 58 51')],
+ [/^(AE32)([046])([A-Z][A-HJ]\d{1,2})([PSAB])([A-EN])?/,pairStyles('6','4 0')],
+ [/^(AE)(166|156|196|105|168|167)([A-Z]\d{1,2}[A-Z]\d{1,2})([PSAB])([A-DN])?/,pairStyles('167','168 166 156 196 105','167','168 166 156')],
+ [/^(AE)(272|297|299|208|274|273|284)([A-Z]\d{1,2}[A-Z]\d{1,2})([PSAB])([A-DN])?/,pairStyles('273 284','274 272 297 299 208','273 284','274 272 297')],
+ [/^(AE77)([012456])([A-Z]\d{1,2}-\d{1,2})([PSAB])([NWXYZ])?/,pairStyles('6 5','4 0 2 1')],
+ [/^(AE55)([012469])((?:K[ST]|LS|[ALW]).+?-\d{1,3})([PSAB])([NWXYZ])?/,pairStyles('6 9','2 4 0 1')],
+ [/^(MS)(345[012469])((?:K[ST]|LS|[LW]).+?-\d{1,3})([PSAB])([NWXYZ])?/,pairStyles('3456 3459','3452 3454 3450 3451')],
+ [/^(MS)(310[012678])([A-Z].+?-\d{1,3})([PS])([NWXYZ])?/,pairStyles('3106 3107 3108','3102 3100 3101','3106 3108','3102 3100 3101'),{fix:{3102:[/^[BF]/,c=>c==='B'?'A':'E'],3100:[/^B/,'A'],3101:[/^B/,'A'],3108:[/^A/,'B']}}],
+ [/^(MS)(31[12]\d)([A-Z]\d{1,2}-?\d{1,2})([PSAB])([NWXYZ])?/,{3116:['3112','3110','3114','3111'],3126:['3122','3120','3124','3121'],...Object.fromEntries([3110,3111,3112,3114].map(k=>[k,['3116']])),...Object.fromEntries([3120,3121,3122,3124].map(k=>[k,['3126']]))}],
+ [/^(MS)(347\d)([A-Z]\d{1,2}-?\d{1,2})([PSAB])([NWXYZ])?/,pairStyles('3476 3475','3474 3470 3472 3471')],
+ // Only class E is listed for the box-mount and rear-panel box-mount sheets.
+ [/^(MS)(27[46]\d\d|27505)([A-Z]\d{1,2}[A-Z]\d{1,2})([PSAB])([A-DN])?/,pairStyles('27467','27466 27468 27656 27469 27470 27471 27496 27505','27467','27468 27466 27656'),{herm:/^274(69|7[015678])/}],
+ [/^(MS)(27[45]\d\d)([A-Z]\d{1,2}[A-Z]\d{1,2})([PSAB])([A-DN])?/,pairStyles('27473 27484','27472 27474 27475 27476 27477 27478 27497 27499 27508','27473 27484','27474 27472 27497'),{herm:/^274(69|7[015678])/}],
+ [/^(D38999\/)(\d\d)([A-Z][A-HJ]\d{1,2})([PSHJAB])([A-EN])/,{...pairStyles('26','24 20 21 23 25 27','26','24 20'),...pairStyles('46 47','44 40 41 42 43 45 48 49','46 47','44 40 42')},{herm:/^(2[1357]|4[1358])$/}],
+ [/^(ARC38999\/)(20|24|26|D0)([A-Z][A-HJ]\d{1,2})([PS])([A-EN])?/,pairStyles('26','24 20 D0','26','24 20')],
+ [/^(280-0)(18|19|2\d|3[01])()([PS])([1-6][SH]\d{1,3}(?:ME|MT|JF|Z1|Z2|ZM))/,Object.fromEntries([...Array(14)].map((_,i)=>[String(18+i),[i%2?'18':'19']]))]
+];
+const oppSex=q=>/^(Pin|Plug)$/.test(q.gender)?'S':'P';
+const sexLetter=(g,q)=>({H:'J',J:'H'}[g]||oppSex(q));
+// Hermetic receptacles use classes that plugs do not, so the plug gets the common cadmium class.
+const plainClass=(pre,mid)=>pre==='MS'?/^[ETP]/.test(mid)?mid:mid.replace(/^[A-Z](\d+)[A-Z]/,'T$1B'):/^[FGJKLMSTWZ]/.test(mid)?mid:'W'+mid.slice(1);
+function mateCodes(q){
+ const id=q.title,o=oppSex(q);let m;
+ if((m=/^D38999\/(29|30|31)([A-Z][A-HJ]\d{1,2})[A-Z]([A-EN])$/.exec(id)))return {list:['24','20'].map(s=>`D38999/${s}${m[2]}${o}${m[3]}`),notes:['The lanyard length code is left out, because receptacles do not have one.']};
+ for(const [re,map,x={}] of mateRows){
+  if(!(m=re.exec(id)))continue;
+  if(x.tv){const [,c,pre,s,mid,g,p='']=m,hi=/S$/.test(pre)?'S':'',plug=/^(06|26|56|76|96)$/.test(s);return {list:(plug?[`${c}TV${hi}07`,`${c}TVP${hi}00`]:[`${c}TV${hi}06`]).map(h=>h+mid+sexLetter(g,q)+p),cut:id.length>m[0].length};}
+  const [,pre,s,mid,g,p='']=m,to=map[s];if(!to)continue;
+  const list=to.map(t=>{const f=x.fix?.[t],b=x.herm?.test(s)?plainClass(pre,mid):mid;return pre+t+(f?b.replace(f[0],f[1]):b)+sexLetter(g,q)+p+(x.tail||'');});
+  return {list,cut:id.length>m[0].length+(x.tail&&!m[0].endsWith(x.tail)?1:0),...(x.herm?.test(s)?{notes:['Your connector is a hermetic (glass-sealed) receptacle. It mates with the ordinary plug shown here.']}:{})};
+ }
+ if((m=/^M83723\/(\d\d)([A-Z])(\d{4})([N1-9YZ])$/.exec(id))){
+  const quick=/^6[6-9]$/.test(m[1]),to=quick?['82','84','83','85'].filter(s=>s83723[s][2]===o):(s83723[m[1]][3].split(' ')).filter(s=>s83723[s]&&s83723[s][2]===o);
+  return {list:to.map(s=>`M83723/${s}${/hermetic/i.test(q.style)?'R':m[2]}${m[3]}${m[4]}`),notes:quick?['This quick-disconnect plug needs the adapter M83723/70 fitted to the receptacle.']:[]};
+ }
+ if((m=/^M28840\/(1[01246])([A-Z][A-HJ]1)([PSDEFG])([1-6])$/.exec(id)))return {list:(m[1]==='16'?['10','12','14']:['16']).map(s=>`M28840/${s}${m[2]}${{P:'S',S:'P',D:'E',E:'D',F:'G',G:'F'}[m[3]]}${m[4]}`),notes:['Plug sheets /17, /18, /19, /26, /28 and /29 and receptacle sheets /20 and /21 belong to the same family.']};
+ if((m=/^M83513\/0?(\d)-?([A-H])(\d\d)?([ACKNPT])?$/.exec(id)))return {list:[[,'2','1','4','3',,'7','6','9','8'][m[1]]].map(s=>`M83513/0${s}-${m[2]}${m[3]||''}${m[4]||''}`),micro:1,notes:['The mate can be the solder cup or the wire pigtail version. The one shown matches yours.']};
+ if((m=/^M83513\/24-H\d\d([ACKNPT])/.exec(id)))return {list:[`M83513/02-H${m[1]}`],micro:1};
+ if((m=/^M24308\/(\d)-/.exec(id))){
+  const to={1:[3,4],2:[3,4],3:[2,1],4:[2,1],5:[7,8],6:[7,8]}[m[1]]||[],f=/[A-Z]$/.exec(id)?.[0]||'',list=[];
+  for(const s of to)for(let d=1;d<640;d++){let r;try{r=identifyBase(`M24308/${s}-${d}${f}`);}catch{continue;}if(r&&!r.error&&r.arr===q.arr&&!r.less&&!/Float|tool/i.test((r.extra||[]).map(e=>e[1]).join())){list.push(r.title);break;}}
+  return {list,notes:['Dash numbers also set float mounting and whether contacts are supplied. The basic version is shown.']};
+ }
+ if((m=/^((?:MWDM|MLDM)\d?L?-)(\d+)([PS])(S)([PKLBFATN])$/.exec(id)))return {list:[m[1]+m[2]+o+m[4]+({P:'K',K:'P',L:'P'}[m[5]]||m[5])],micro:1};
+ if((m=/^(MDM-\d+)([PS])(H\d{3}|S)?([PKLB])?/.exec(id)))return {list:[`${m[1]}${o}${m[3]||''}${({P:'K',K:'P',L:'P'})[m[4]]||m[4]||''}`],micro:1,base:!m[3],cut:id.length>m[0].length};
+ if((m=/^(DC[CD]M)-?(\d+)[PS]/.exec(id)))return {list:[m[1]+m[2]+o],micro:1,base:1};
+ if((m=/^(D[EABCD](?:M|MA|MM|MAM|MAMM)?-?\d+)[PS](NMB?)?$/.exec(id)))return {list:[m[1]+o+(m[2]||'')]};
+ if((m=/^((?:SD|MD|HDC|RD)-?\d+)[MFS]/.exec(id)))return {list:[m[1]+(o==='P'?'M':'F')],base:1};
+ if((m=/^890-00([12])-(\d+)[PS](.*)$/.exec(id)))return {list:[`890-00${3-m[1]}-${m[2]}${o}${m[3]}`]};
+ if((m=/^(801|803|804|805|824)-(\d{3})-(\d\d)/.exec(id))&&glMini[m[1]+'-'+m[2]]){
+  const [,s,b]=m,tail=id.slice(10),i=tail.lastIndexOf(q.arr);if(i<0)return null;
+  const key=tail.slice(i+q.arr.length).slice(1,2),threads=/accessory threads/.test(glMini[s+'-'+b][1]),f=/^(M|MT|NF|ZNU|Z1)$/.test(tail.slice(0,i))?tail.slice(0,i):'M';
+  const plugB={801:['007','008'],803:['001','002'],804:['001','002'],805:['001','002'],824:['001','001']}[s],recB={801:['009','010'],803:['003','004'],804:['003','004'],805:['003','004'],824:['003','003']}[s],n=+threads;
+  const isPlug=plugB.includes(b);
+  return {list:(isPlug?[...new Set(['07',{804:'00',824:'00'}[s]||'02','01'])].map(x=>`${s}-${recB[n]}-${x}`):[`${s}-${plugB[n]}-${s==='801'||s==='805'?'16':'06'}`]).map(h=>h+f+q.arr+o+key)};
+ }
+ if((m=/^233-(105|205|209|210)-(..)(NF|ME|MT|ZR)(.+?\d)([PSABHJ])([A-EN])?$/.exec(id))){const b=m[1]==='205'?'205':'105';return {list:(m[2]==='G6'?['07','00']:['G6']).map(s=>`233-${b}-${s}${m[3]}${m[4]}${sexLetter(m[5],q)}${m[6]||''}`)};}
+ if((m=/^260-002-(7\d)(..)(.+)([PSAB])([NWXYZ])?$/.exec(id)))return {list:(/7[56]/.test(m[1])?['74','70','72']:['76','75']).map(s=>`260-002-${s}${m[2]}${m[3]}${o}${m[5]||''}`)};
+ if(/^230-0(17|19|43|44)/.test(id))return {list:['76','75'].map(s=>`260-002-${s}NF${q.arr}${o}${(/[NWXYZ]$/.exec(id)||[''])[0]}`),notes:['Your connector is a hermetic (glass-sealed) receptacle. It mates with the ordinary plug shown here.']};
+ if((m=/^(F|E|P)([A-Z])([A-Z])\.(00|0B|[1-5]B)\.(3\d\d)\.([A-Z])([A-Z])([A-Z])(.*)$/.exec(id))&&/^(FG|EG|PH|EC)/.test(id)){
+  const c=m[6]+m[7]+(o==='P'?'A':'L'),h=m[3]+'.'+m[4]+'.'+m[5]+'.';
+  return m[1]==='F'?{list:['EG'+h+c,'PH'+h+c+(m[9].match(/^D\d\d/)?.[0]||'D')],base:!/^D\d\d/.test(m[9]),notes:['EGG is the panel socket and PHG is the cable socket.']}:{list:['FG'+h+c+(m[9].match(/^D\d\d/)?.[0]||'D')],base:!/^D\d\d/.test(m[9])};
+ }
+ if(q.mates23?.length)return {list:q.mates23,micro:/^M32139/.test(id)};
+ if((m=/^M55116\/(\d+)$/.exec(id))){const n=+m[1],a=audioTypes[n];return {list:Object.entries(audioTypes).filter(([k,t])=>t[1]===a[1]&&(+k>=9)!==(n>=9)).map(([k])=>'M55116/'+k)};}
+ if((m=/^LP360 (08|14) (PLUG|RECEPTACLE)$/.exec(id)))return {list:[`LP360 ${m[1]} ${m[2]==='PLUG'?'RECEPTACLE':'PLUG'}`]};
+ return null;
+}
+const styleWord=q=>/^(Not |See )/.test(q.style||'Not ')?'':q.style;
+// Families where the other half cannot be written as one number. The text says what to ask the maker for.
+const mateHelp=[
+ [/^M39012\//,q=>({text:`Look for any Series ${q.shell.replace('Series ','')} connector with a ${q.gender==='Pin'?'socket':'pin'} center contact. The dash number sets the cable and finish, so choose it from the sheet.`,sheets:Object.entries(rf39012).filter(([,r])=>r[0]===q.shell.replace('Series ','')&&r[2]!==q.g).map(([n,r])=>['M39012/'+n.padStart(2,'0'),r[1]])})],
+ [/^M55302\/(\d\d)/,(q,m)=>({text:`Look for MIL-DTL-55302 sheet ${({55:'/56',56:'/55',57:'/58, /62, /64, /65 or /66',58:'/57, /61 or /63',59:'/60',60:'/59',61:'/58, /62, /65 or /66',62:'/57, /61 or /63',63:'/58, /62, /64, /65 or /66',64:'/57, /61 or /63',65:'/57, /61 or /63',66:'/57, /61 or /63',139:'/138',138:'/139'})[m[1]]||'listed as the mating connector on the detail sheet'} with the same number of contacts${q.count?` (${q.count})`:''}. The guide hardware must fit too.`})],
+ [/^VG95234/,()=>({text:'Look for another VG95234 connector, or an ITT Cannon CA-Bayonet, with the same shell size and insert and the opposite contacts. One half must be a plug and the other a receptacle. A threaded 5015 connector does not fit.'})],
+ [/^(SCE2|MKJ|2M80|A1|K1|G6|GK|GC|GS|M22TAC|M\d\dTAC|807|806|800-|802-|801-|803-|804-|805-|824-|892-|MM-|MN-|M[NB][PS]|MMD|BK|SJT|HV|MP|CF-|AJ|AS|BT|BN|BY|TV|LJT|JT|PT|MB|MT|MQ|8070|8071|807\d)/,()=>({})]
+];
+function mateOf(q){
+ const none=text=>({mates:[],pairs:[],must:[],notes:[],text});
+ if(q.error)return none('Part number not recognized. Check it and try again.');
+ if(q.standard==='USER'||q.title.startsWith('GLENAIR/')||q.catalogMatch&&!/\d{3}/.test(q.title))return none('Enter a full part number. This entry names a family, not one connector.');
+ if(q.complete)return none('This number is not complete. Choose a complete number first.');
+ if(/^M39029\//.test(q.title))return none('This is a contact, not a connector. A pin contact mates with a socket contact of the same size in the other connector. Enter the part number of the connector instead.');
+ if(q.accessory||/^(M85049|M28840\/0?1[A-HJ])/.test(q.title))return none('This is an accessory. It fits on one connector and has no mating half. Enter the part number of the connector instead.');
+ if(/^M12883/.test(q.title))return none('This is a socket for a plug-in relay or tube. Its other half is the relay or tube itself.');
+ if(/^M81714/.test(q.title))return none('This is a junction module. Single crimped contacts plug into it, so it has no mating connector.');
+ const notes=[],inf=q.info,out={mates:[],pairs:[],must:[],notes,text:''};
+ if(inf){
+  const t={'WEATHER PACK':'The female housing mates with the male housing that has the same number of contacts. Both lists are in the part details.','METRI-PACK 150':'Look for the sealed male housing in the Metri-Pack 150 series with the same number of contacts.','DEUTSCH DTP':'A DTP06 plug mates with a DTP04 receptacle that has the same number of contacts.','SUPERSEAL 1.5':'A plug housing mates with the tab housing that has the same number of contacts. Both lists are in the part details.','POWERCON':'Blue mates with blue: NAC3FCA on the cable and NAC3MPA-1 on the panel. Gray mates with gray: NAC3FCB and NAC3MPB-1.','POWERPOLE':'Powerpole has no separate halves. Every housing mates with another of the same type, so you need the same part again.'}[inf];
+  return {...out,text:t};
+ }
+ const port=portOf(q);
+ if(port){
+  const p=ports[port];
+  if(p.term)return none('This is a screw terminal block. Bare wires go into it, so it has no standard mating connector.');
+  if(p.one)return none('This plug fits a jack with the same diameter and the same number of contacts.');
+  const code=q.portPlug?port:p.mate||port+' PLUG',r=resolvePart(code),b=p.buy?.[q.portPlug?0:1];
+  out.mates.push({code:r.title,style:p.mate?(q.portPlug?p.eq:p.cb)[1]:r.shell,others:[],...(b&&b!==r.title?{buy:b}:{})});
+  if(p.coax&&/50 Ω or 75 Ω/.test(JSON.stringify(p.x||'')))notes.push('Match the impedance too. Do not mix 50 Ω and 75 Ω parts.');
+  return out;
+ }
+ const sex=q.gender==='Pin'?'sockets':q.gender==='Socket'?'pins':'';
+ if(/^Insert (only|reference)$/.test(q.style||'')){
+  const row=arrRows.find(r=>r.code===q.title.replace(/[PS]$/,''))||arrRows.find(r=>r.code===q.title);
+  if(row)for(const f of Object.values(needFam))if(f.src===row.fam&&f.src!=='Glenair 806'){const a=partFor(f,row,'plug','S'),b=partFor(f,row,'jam','P')||partFor(f,row,'flange','P');if(a&&b&&!a.ref&&!b.ref)out.pairs.push([f.t,a.code,b.code]);}
+  out.text=out.pairs.length?`${q.title} is a contact arrangement. Both halves use the same arrangement, one with pins and one with sockets. These pairs mate with each other.`:`${q.title} is a contact arrangement. The other half uses the same arrangement with the opposite contacts.`;
+  return out;
+ }
+ if(q.standard==='FISCHER'&&!/^LP360 \d\d /.test(q.title)){
+  out.text='Look for the other half in the same Fischer series, with the same size, the same contact block and the same polarity letter. One half is a plug and the other is a receptacle or cable socket. In polarity A the plug has the pins. In polarity Z the plug has the sockets.';return out;
+ }
+ const c=mateCodes(q),seen=new Set([q.title]);
+ for(const code of c?.list||[]){
+  let r;try{r=resolvePart(code);}catch{continue;}
+  if(r.error||r.catalogMatch&&!r.title.startsWith('LP360')||seen.has(r.title)||q.sh!=='details'&&r.sh==='details'||sex&&['Pin','Socket'].includes(r.gender)&&r.gender===q.gender||!c.base&&!/^M55116/.test(code)&&r.arr!==q.arr)continue;
+  seen.add(r.title);const same=r.title.startsWith('LP360')?[]:sameRefs(r);
+  out.mates.push({code:r.title,style:styleWord(r),others:same,base:!!c.base});
+ }
+ if(out.mates.length){
+  notes.push(...c.notes||[]);
+  if(c.cut)notes.push('Option codes at the end of your number are left out, because they belong to your half only.');
+  if(c.micro)notes.push('Check the screws. If one half has jackscrews, the other half needs jackposts.');
+  if(q.less)notes.push('Your number is for a connector without contacts. The mates shown include contacts.');
+ }else{
+  for(const [re,fn] of mateHelp){const m=re.exec(q.title);if(m){const h=fn(q,m);out.text=h.text||'';out.sheets=h.sheets;break;}}
+  out.text||='The other half comes from the same connector series. Ask the maker for a connector that matches the list below.';
+ }
+ const known=v=>v&&!/^(–|Not |See |None|D-shaped|Polarized)/.test(v);
+ out.must.push(['Series',q.family.replace(/ • /g,', ')]);
+ if(known(q.shell)&&!/shell$|type$/.test(q.shell)&&!/^Series /.test(q.shell))out.must.push(['Shell size',q.shell]);
+ if(known(q.arr)&&!/type$|interface$/.test(q.arr))out.must.push(['Contact arrangement',q.arr]);
+ const plugHalf=q.plug||/\bplug\b/i.test(q.style||''),recHalf=!plugHalf&&/receptacle|(fixed|free) socket/i.test(q.style||'');
+ if(plugHalf||recHalf)out.must.push(['Body',plugHalf?'A receptacle, because yours is a plug':'A plug, because yours is a receptacle']);
+ if(sex)out.must.push(['Contacts',`${sex[0].toUpperCase()+sex.slice(1)}, because yours has ${sex==='pins'?'sockets':'pins'}`]);
+ if(known(q.pol))out.must.push(['Key position',`The same as yours: ${q.pol.replace(/( •| \().*$/,'').replace(/^N$/,'N (normal)')}`]);
+ out.must=out.must.filter(r=>r[1]);
+ if(/38999/.test(q.family)&&!/HD38999 insert/.test(q.family))notes.push('Series I, II, III and IV do not mate with each other.');
+ if(/26482/.test(q.family))notes.push('Series I and Series II connectors also mate with each other when all the contacts are power contacts.');
+ if(/5015/.test(q.family)&&!/Bayonet|bayonet/.test(q.family))notes.push('Solder types (MS310x) and rear-release types (MS345x) also mate with each other.');
+ return out;
+}
+// Where the pairing rule comes from, in one line.
+function mateSource(q){
+ const t=q.title;
+ if(/^(D38999\/|MS27|MS31[12]|MS347|M83723|M28840|M24308|M83513|M32139|M83527|M55302|M39012|M55116)/.test(t))return 'Pairing rule: the mating connector lists in the military specification and its detail sheets.';
+ if(/^MS3[14]/.test(t))return 'Pairing rule: MIL-DTL-5015 connectors with the same insert and key position, as described in the makers’ catalogs.';
+ if(q.port||q.info)return '';
+ return 'Pairing rule: the same as for the military series, applied to the maker’s own numbers. Check the maker’s catalog before you order.';
 }
 
 // ---- Glenair Series 80 Mighty Mouse and MIL-STD-1698 faces, measured from the makers' vector drawings ----
@@ -2616,7 +2787,7 @@ function layoutFields(q,l){
 }
 function paintRefs(q){
  const box=$('xref'),r=q.complete?{same:q.complete,mates:[]}:q.error?null:crossRefs(q);box.hidden=!r;if(!r)return;
- box.querySelector('summary').textContent=q.complete?'Complete this number':'Same configuration from other makers';box.querySelector('p').hidden=!!q.complete;
+ box.querySelector('summary').textContent=q.complete?'Complete this number':r.same.length?'Same configuration from other makers':'Mating half';box.querySelector('p').hidden=!!q.complete;
  const line=(label,items)=>{const d=node('div',undefined,'xrow');d.append(node('span',label));const l=node('div',undefined,'list');for(const v of items){const b=node('button',v,'chip');b.type='button';b.addEventListener('click',()=>pick(v));l.append(b);}d.append(l);return d;};
  $('xrefList').replaceChildren(...r.same.map(([mk,v])=>line(mk,[v])),...(r.mates.length?[line('Mating half',r.mates)]:[]));
 }
@@ -3264,7 +3435,43 @@ function fromAction(){
  return true;
 }
 addEventListener('hashchange',fromAction);
-if(!fromHash()&&!fromAction())show(current);
+function mateCard(m){
+ const c=node('div',undefined,'need'),h=node('div',undefined,'need-h');h.append(node('b',m.code,'code'),node('span',m.style||''));c.append(h);
+ if(m.base)c.append(node('p','Base number only. Add the maker’s option codes for the termination, cable or hardware.','need-warn'));
+ const a=node('div',undefined,'list'),b=node('button','Show layout','btn');b.type='button';b.addEventListener('click',()=>pickNeed(m.code));a.append(b);c.append(a);
+ const term=m.buy||buyTerm(resolvePart(m.code))?.term;
+ if(term){const d=node('div',undefined,'shop'),l=node('div');d.append(node('span',term===m.code?'Buy':`Buy: ${term}`),l);l.append(...[...partSites[0][1],partSites[1][1][0]].map(([name,url])=>externalLink(name,url(encodeURIComponent(term)))));c.append(d);}
+ if(m.others.length){const d=node('details',undefined,'mate-same'),l=node('div',undefined,'list');d.append(node('summary','Same part from other makers'));for(const [mk,v] of m.others){const x=node('button',`${mk}: ${v}`,'chip');x.type='button';x.addEventListener('click',()=>pickNeed(v));l.append(x);}d.append(l);c.append(d);}
+ return c;
+}
+function runMate(text){
+ const say=(t,...out)=>{$('mStatus').textContent=t;$('mOut').replaceChildren(...out);};
+ if(!text.trim())return say('Enter the part number printed on your connector.');
+ const q=resolvePart(text),r=mateOf(q),out=[];
+ if(q.error)return say(r.text);
+ for(const [fam,plug,rec] of r.pairs){const a=node('div',undefined,'list');for(const [t,v] of [['Plug',plug],['Receptacle',rec]]){const b=node('button',`${t}: ${v}`,'chip');b.type='button';b.addEventListener('click',()=>pickNeed(v));a.append(b);}const c=node('div',undefined,'need'),h=node('div',undefined,'need-h');h.append(node('b',fam));c.append(h,a);out.push(c);}
+ out.push(...r.mates.map(mateCard));
+ if(r.sheets?.length){const d=node('div',undefined,'need'),l=node('ul');for(const [n,t] of r.sheets){const li=node('li');li.append(node('b',n,'code'),' '+t);l.append(li);}d.append(l);out.push(d);}
+ if(r.must.length){const d=node('div',undefined,'mate-must'),l=node('dl');d.append(node('b','What the other half must have'));for(const [k,v] of r.must){const x=node('div',undefined,'pair');x.append(node('dt',k),node('dd',v));l.append(x);}d.append(l);out.push(d);}
+ const src=r.mates.length?mateSource(q):'',notes=[...r.notes,...(src?[src+' The finish or class code is copied from your number. Check that it is offered for the other half.']:[])];
+ if(notes.length){const u=node('ul',undefined,'hint');u.append(...notes.map(t=>node('li',t)));out.push(u);}
+ const n=r.mates.length;
+ const art=q.port||!styleWord(q)?'':`, ${/^(In|Insul)/.test(q.style)?'an':'a'} ${styleWord(q).charAt(0).toLowerCase()+styleWord(q).slice(1)},`;
+ say(r.text||`${q.title}${art} mates with ${n===1?'this connector.':`${n===2?'either':'any'} of these ${n} connectors. They differ in body style or mounting.`}`,...out);
+}
+function openMate(text){$('mateBox').open=true;$('mPart').value=text;runMate(text);$('mateBox').scrollIntoView({block:'start'});}
+$('mateForm').addEventListener('submit',e=>{e.preventDefault();const v=$('mPart').value;runMate(v);if(v.trim()&&!resolvePart(v).error)history.replaceState(null,'','#mate='+encodeURIComponent(v.trim()));});
+$('mateGo').addEventListener('click',()=>openMate(current.title));
+// A link that ends in #mate= opens the finder with that part. The layout of the same part is shown below it.
+function fromMate(){
+ const m=/^#mate=(.{0,240})$/.exec(location.hash);if(!m)return false;
+ let v;try{v=decodeURIComponent(m[1]).slice(0,80);}catch{return false;}
+ const q=v&&resolvePart(v);if(q&&!q.error){$('part').value=v;show(q);}else show(current);
+ openMate(v);if(q&&!q.error)history.replaceState(null,'','#mate='+encodeURIComponent(v));else $('mPart').focus();
+ return true;
+}
+addEventListener('hashchange',fromMate);
+if(!fromHash()&&!fromAction()&&!fromMate())show(current);
 </script>
 </body>
 </html>
