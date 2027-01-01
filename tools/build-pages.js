@@ -5,6 +5,8 @@ const fs=require('fs'),path=require('path'),{chromium}=require('playwright');
 const root=path.join(__dirname,'..'),out=(f,s)=>{const p=path.join(root,f);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,s);};
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const site=/<link rel="canonical" href="([^"]+)"/.exec(html)[1],name=/<h1>([^<]+)</.exec(html)[1],icon=/<link rel="icon"[^>]+href="([^"]+)"/.exec(html)[1];
+// The top bar matches the viewer. These pages have no script, so each menu entry is a link and the search box is a plain form.
+const nav=/<nav class="nav"[\s\S]*?<\/nav>/.exec(html)[0].replace(/<button type="button" data-tool="(\w+)">([\s\S]*?)<\/button>/g,'<a href="/#tool=$1">$2</a>'),mark=/<svg class="mark"[\s\S]*?<\/svg>/.exec(html)[0];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
@@ -72,7 +74,7 @@ function shellPage({url,title,desc,crumbs,body}){
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${abs(url)}">
@@ -81,7 +83,7 @@ function shellPage({url,title,desc,crumbs,body}){
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>
 </head>
 <body>
-<header class="mast"><div class="wrap"><a class="home" href="/">${esc(name)}</a><nav aria-label="Site"><a href="/">Look up a part</a><a href="/#mate=">Find a mating connector</a><a href="/connectors/">All connector pages</a><a href="/guides/">Guides</a></nav></div></header>
+<header class="mast"><div class="wrap bar"><a class="brand" href="/">${mark}<span>${esc(name)}</span></a><form class="search" role="search" action="/" method="get"><input type="search" name="q" maxlength="80" aria-label="Part number, insert code or keyword" placeholder="Part number, insert code or keyword" autocomplete="off" spellcheck="false" autocapitalize="characters" enterkeyhint="search"><button type="submit">Search</button></form>${nav}</div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb">${trail.map(([n,u])=>u?`<a href="${u}">${esc(n)}</a>`:`<span>${esc(n)}</span>`).join(' / ')}</nav>
 ${body}
@@ -178,7 +180,7 @@ ${near.length?`<section class="card"><h2>More ${esc(g[1])}</h2>${codes(near.map(
   urls.push('/connectors/'+id);
  }
  out('connectors/index.html',shellPage({url:'/connectors/',title:'Connector pinouts by family',desc:`${rows.length} connector and insert pages with mating faces, pin tables and sources. Browse MIL-DTL-38999, 26482, 5015, Micro-D, D-Sub, LEMO, M12, JST, Molex, Deutsch, NEMA, USB and more.`,crumbs:[['Connector pages',null]],
-  body:`<h1>Connector pinouts by family</h1><p class="lead">${rows.length.toLocaleString('en-US')} pages, each with the mating face, pin table, source and part details. To look up another part number, <a href="/">use the search box</a>.</p><div class="tiles">${shown.map(([id,t,text])=>`<a class="card tile" href="/connectors/${id}"><b>${esc(t)}</b><span>${esc(text)}</span><small>${plural(members.get(id).length,'page')}</small></a>`).join('')}</div>`}));
+  body:`<h1>Connector pinouts by family</h1><p class="lead">${rows.length.toLocaleString('en-US')} pages, each with the mating face, pin table, source and part details. To look up another part number, use the search box at the top.</p><div class="tiles">${shown.map(([id,t,text])=>`<a class="card tile" href="/connectors/${id}"><b>${esc(t)}</b><span>${esc(text)}</span><small>${plural(members.get(id).length,'page')}</small></a>`).join('')}</div>`}));
  // Each guide file starts with its title and description in a comment.
  const guides=fs.readdirSync(path.join(__dirname,'guides')).filter(f=>f.endsWith('.html')).sort().map(f=>{
   const s=fs.readFileSync(path.join(__dirname,'guides',f),'utf8'),m=/^<!--\s*title:\s*(.+)\n\s*desc:\s*(.+)\n-->\n/.exec(s);
