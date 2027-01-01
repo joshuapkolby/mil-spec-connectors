@@ -56,7 +56,7 @@ async function collect(){
     front:face('front'),rear:l.visual?null:face('rear'),wide:/class="wide/.test(face('front')),
     pins:(l.pts||[]).filter(p=>!p[0].startsWith('~')).map(p=>[p[0],p[3]||l.size||'',sig?.[p[0]]||'']),
     notice:$('notice').textContent,status:$('status').textContent,source:sourceInfo(q,l),refs:getRefs(q).filter(x=>/^https:/.test(x?.[1]||'')).map(x=>[x[0],x[1]]),
-    same:x?.same||[],mates:x?.mates||[],uses,insert,report:reportUrl(q.title),
+    same:x?.same||[],mate:(({mates,must,notes,text,pairs})=>({mates:mates.map(m=>[m.style,m.code,!!m.base]),must,notes,text:pairs.length||/^(This is (a|an) (contact|accessory)|Enter)/.test(text)?'':text}))(mateOf(q)),uses,insert,report:reportUrl(q.title),
     buy:{term:$('buyTerm').textContent,note:$('buyNote').textContent,rows:$('buyLinks').hidden?[]:[...$('buyLinks').children].map(d=>[d.children[0].textContent,[...d.querySelectorAll('a')].map(a=>[a.textContent,a.href])])}});
   }
   return rows;
@@ -81,7 +81,7 @@ function shellPage({url,title,desc,crumbs,body}){
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>
 </head>
 <body>
-<header class="mast"><div class="wrap"><a class="home" href="/">${esc(name)}</a><nav aria-label="Site"><a href="/">Look up a part</a><a href="/connectors/">All connector pages</a><a href="/guides/">Guides</a></nav></div></header>
+<header class="mast"><div class="wrap"><a class="home" href="/">${esc(name)}</a><nav aria-label="Site"><a href="/">Look up a part</a><a href="/#mate=">Find a mating connector</a><a href="/connectors/">All connector pages</a><a href="/guides/">Guides</a></nav></div></header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb">${trail.map(([n,u])=>u?`<a href="${u}">${esc(n)}</a>`:`<span>${esc(n)}</span>`).join(' / ')}</nav>
 ${body}
@@ -93,9 +93,40 @@ ${body}
 // Repeated text attributes move to pages.css, and each view gets its own ids.
 const svg=(s,id)=>s.replace(/ text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', monospace" font-weight="700"/g,' class="t"').replace(/diagram-(title|desc)/g,`${id}-$1`).replace(/ pointer-events="none"/g,'').replace(/ class=""/g,'').replace(id==='rear'?/<title>[^<]*<\/title>/g:/$^/g,'');
 
+// Page names use the words people search for, such as "D38999 9-35 (A35)" for the insert that the viewer calls A35.
+const portNames={'USB-A':'USB-A','USB-B':'USB-B','USB-MINI-B':'USB Mini-B','USB-MICRO-B':'Micro-USB (Micro-B)','USB3-A':'USB 3.0 Type-A','USB3-B':'USB 3.0 Type-B','USB3-MICRO-B':'USB 3.0 Micro-B','USB-C':'USB-C','THUNDERBOLT-4':'Thunderbolt 3, 4 and 5 (USB-C)','THUNDERBOLT-2':'Thunderbolt 1 and 2','DISPLAYPORT':'DisplayPort','MINI-DISPLAYPORT':'Mini DisplayPort','HDMI-A':'HDMI Type A','HDMI-C':'Mini HDMI (Type C)','HDMI-D':'Micro HDMI (Type D)','DVI-I':'DVI-I','DVI-D':'DVI-D','VGA':'VGA (DB15 HD)','RS-232':'RS-232 DB9 (DE-9)','RS-232 DB-25':'RS-232 DB25','RS-232 RJ45':'RS-232 RJ45 serial','RS-422':'RS-422 terminal block','RS-422 DE-9':'RS-422 DB9 (Sony 9-pin)','RS-423':'RS-423 MMJ (DEC-423)','RS-449':'RS-449 DC-37','RS-449 AUX':'RS-449 secondary channel DE-9','RS-485':'RS-485 terminal block','RS-485 DE-9':'RS-485 DB9 (PROFIBUS)','RS-485 XLR-5':'DMX512 5-pin XLR (RS-485)','RS-530':'RS-530 DB25','RS-530-A':'RS-530-A DB25','RS-366':'RS-366 DB25','RS-170':'RS-170 video BNC','S-VIDEO':'S-Video (4-pin mini-DIN)','PS/2':'PS/2 keyboard and mouse','RJ45':'RJ45 Ethernet','RJ11':'RJ11, RJ14 and RJ25','SATA-DATA':'SATA data','SATA-POWER':'SATA power','ATX-24':'ATX 24-pin power','MOLEX-4':'4-pin Molex power','XLR-3':'XLR 3-pin','TRS-3.5MM':'3.5 mm TRS','TRRS-3.5MM':'3.5 mm TRRS headset','SMA':'SMA connector','RP-SMA':'RP-SMA connector','BNC':'BNC connector','TNC':'TNC connector','N-TYPE':'N-type connector','SMB':'SMB connector','MCX':'MCX connector','MMCX':'MMCX connector','F-TYPE':'F-type coax connector','RCA':'RCA connector','DC-BARREL':'DC barrel jack'};
+const dsubNames={'A-1-1':'DE-9 (DB9)','A-2-1':'DA-15 (DB15)','A-3-1':'DB-25','A-4-1':'DC-37 (DB37)','A-5-1':'DD-50 (DB50)','A-1-2':'15-pin high-density','A-2-2':'26-pin high-density','A-3-2':'44-pin high-density','A-4-2':'62-pin high-density','A-5-2':'78-pin high-density','A-6-1':'104-pin high-density'};
+function pageName(r){
+ const t=r.title,f=r.family,n=r.count,fact=k=>r.facts.find(x=>x[0]===k)?.[1]||'',c=plural(n,'contact'),low=s=>/^[A-Z][a-z0-9]/.test(s)?s[0].toLowerCase()+s.slice(1):s;let m;
+ const style=/^(Not|See|Shell style)/.test(r.style)?'':low(r.style.replace(/,? (with|, rear release).*$|,.*$/,''));
+ if(r.port){
+  const plug=/ PLUG$/.test(t),p=portNames[t.replace(/ PLUG$/,'')];
+  if(p)return [p.replace(/ connector$/,plug?' plug':' connector')+(plug&&!/ connector$/.test(p)?' plug':''),r.visual||/connector$/.test(p)?'center conductor and shell':`${n} pins`];
+  if(/^(NEMA|IEC)/.test(t))return [t+' '+r.half,r.name.split(', ').slice(1).join(', ')||c];
+  const part=/\d/.test(r.buy.term)&&!/ /.test(r.buy.term)?r.buy.term:'';
+  if(/^(M8|M12|7\/8)/.test(r.name))return [r.name.replace(/, .*numbering$/,'').replace(/ [^ ]+ power, .*$/,` ${n}-pin`)+(/FEMALE$/.test(t)?' female':' male'),/numbering/.test(r.name)?r.name.replace(/^.*, /,''):c];
+  if(/^XT60/.test(t))return [/FEMALE/.test(t)?'XT60 female':'XT60 male','battery connector'];
+  if(/^(PIN|IDC) HEADER/.test(t))return [r.name.replace(/, (\d+) × (\d+)$/,' $1x$2'),`${n} contacts, 2.54 mm spacing`];
+  return [r.name,part?`${part} ${/^(DEUTSCH|SUPERSEAL)/.test(t)?r.half:'header'}`:c];
+ }
+ if(/^MIL-DTL-38999 insert/.test(f))return [`D38999 ${fact('Insert').replace(/^.*\/ /,'')} (${t})`,c];
+ if((m=/^38999-II\/(.*)$/.exec(t)))return [`MIL-DTL-38999 Series II ${m[1]}`,c];
+ if((m=/^26482\/(.*)$/.exec(t)))return [`MIL-DTL-26482 ${m[1]}`,c];
+ if((m=/^24308\/(.*)$/.exec(t)))return [`${dsubNames[m[1]]} D-Sub`,'MIL-DTL-24308'];
+ if((m=/^HD38999\/(.*)$/.exec(t)))return [`Amphenol HD38999 ${m[1]}`,c];
+ if((m=/^(2M805|806)\/(.*)$/.exec(t)))return [`${m[1]==='806'?'Glenair 806':'Amphenol 2M805'} ${m[2]}`,c];
+ if(/^Fischer/.test(f))return [/^LP360/.test(t)?`Fischer ${t.replace('PLUG','plug')}`:/^MINIMAX/.test(t)?t.replace('MINIMAX','Fischer MiniMax'):`Fischer Core ${t}`,c];
+ if(/^M39012/.test(t))return [`${t} ${f.replace(/^.*Series (\S+) coaxial$/,'$1').replace(/^N$/,'Type N')} ${style}`,'MIL-PRF-39012'];
+ if(/^MIL-DTL-5015/.test(f))return [t,`5015 insert ${fact('Insert')}, ${c}`];
+ if(/commercial insert$/.test(f))return [`Amphenol ${t}`,c+', 5015 type'];
+ if(/^(MIL-|AS)/.test(f)){const tag=/38999|26482/.test(f)?f.replace(/^MIL-DTL-/,''):/83513/.test(f)?'Micro-D':/24308/.test(f)?'D-Sub':/32139/.test(f)?'Nano-D':'';return [t,[c,tag,style].filter(Boolean).join(', ')];}
+ const maker=(/^(ITT Cannon|TE DEUTSCH|Amphenol|Glenair|Souriau|Conesys|Cinch|Positronic|AirBorn|LEMO)/.exec(f)||[''])[0];
+ const tag=(/(?:38999|26482|83723) Series I{1,3}|5015|Micro-D|D-Sub|HiPer-D|Mighty Mouse|ARINC 801|Nano/.exec(f)||[''])[0].replace(/^5015$/,'5015 type');
+ return [`${maker} ${t}`.trim(),[c,tag].filter(Boolean).join(', ')];
+}
 function connectorPage(r,ctx){
  const {link,groupOf,near}=ctx,g=groupOf(r),fact=k=>r.facts.find(f=>f[0]===k)?.[1],n=r.count;
- const contacts=fact('Contacts')||'',shellText=r.shell&&!r.port&&/^\d/.test(r.shell)?`, shell size ${r.shell}`:'';
+ const contacts=fact('Contacts')||'',shellText=r.shell&&!r.port&&/^\d/.test(r.shell)&&!/shell$/.test(r.shell)?`, shell size ${r.shell}`:'';
  const isInsert=r.style==='Insert only';
  const lead=r.half?`Pinout of the ${r.name.replace(/, .*$/,'')} ${r.half}, with ${plural(n,'contact')}. ${r.wtb?'The cable half is the mirror image. ':''}`.trim():r.port?`Pinout of the ${r.kind.replace(/ • .*$/,'')} ${/PLUG$/.test(r.title)?'cable plug':'connector'}, with ${plural(n,'contact')}.${fact('View')?` The drawing shows the ${fact('View').charAt(0).toLowerCase()+fact('View').slice(1)}.`:''}`:
   isInsert?`${r.title} is a contact arrangement for ${r.family.replace(/ insert reference$/,'')} connectors${shellText}. It has ${contacts.replace(/ pins\b/,' contacts').replace(' · ',', size ')||plural(n,'contact')}.`:
@@ -105,18 +136,22 @@ function connectorPage(r,ctx){
  const cols=named?2:4,per=Math.max(6,Math.ceil(r.pins.length/cols)),parts=[];for(let i=0;i<r.pins.length;i+=per)parts.push(r.pins.slice(i,i+per));
  const pn=encodeURIComponent(r.title),codes=list=>`<ul class="codes">${list.map(([label,code])=>`<li>${label?`<span>${esc(label)}</span> `:''}${link(code)}</li>`).join('')}</ul>`;
  const uses={};for(const [fam,what,code] of r.uses)(uses[fam]??=[]).push([what,code]);
- const body=`<h1>${esc(r.title)} pinout</h1>
+ const [pName,pRest]=pageName(r);
+ const mt=r.mate,base=mt.mates.some(m=>m[2]);
+ const mateCard=mt.mates.length||mt.text?`<section class="card"><h2>Mating connector</h2>${mt.mates.length?`<p>${esc(r.title)} mates with ${mt.mates.length>1?'any of these':'this connector'}:</p>${codes(mt.mates)}${base?'<p class="hint">Base numbers only. Add the maker’s option codes.</p>':''}`:`<p>${esc(mt.text)}</p>`}${mt.must.length?`<h3>What the other half must have</h3><dl>${mt.must.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:''}${mt.notes.length?`<ul class="hint">${mt.notes.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}<p><a href="/#mate=${pn}">Open the mating connector finder</a> <span class="hint">${mt.mates.length?'It adds seller links and maker options.':'Enter any part number to find its other half.'} A suggested number is not always a part that is made.</span></p></section>`:'';
+ const body=`<h1>${esc(pName)} pinout</h1>
 <p class="lead">${esc(lead)}</p>
 <p class="actions"><a class="button" href="/#pn=${pn}">Open in the viewer</a><a class="button plain" href="/#print=${pn}">Print pinout sheet</a></p>
 <section class="card faces${r.wide?' stack':''}"><figure>${svg(r.front,'front')}<figcaption>${r.visual?'Front view':'Mating face'}. ${esc(r.status.replace(/ ?Click a pin to see what it does\./,''))}</figcaption></figure>${r.rear?`<figure>${svg(r.rear,'rear')}<figcaption>Rear view, mirrored. This is the side ${r.wtb?'that faces the board':'the wires enter'}.</figcaption></figure>`:''}</section>
 <section class="card source"><h2>Source</h2><p><b>${esc(r.source.kind)}</b> <span class="check ${r.source.state}">${esc(r.source.check)}</span></p><p>${esc(r.source.src.replace(/\.?$/,'.'))} ${esc(r.source.more||'')}</p>${r.refs.length?`<ul>${[...new Map(r.refs.map(x=>[x[1],x])).values()].map(([t,u])=>`<li><a href="${esc(u)}" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>`:''}<p><a href="${esc(r.report)}" rel="nofollow noopener">Report an error</a> <span class="hint">Opens a public form on GitHub. You need a free account.</span></p></section>
 <div class="two"><section class="card"><h2>Part details</h2><dl>${r.facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><p class="notice">${esc(r.notice)}</p></section>
 <section class="card"><h2>Pin table</h2>${r.pins.length?`<div class="pins${named?' named':''}">${parts.map(table).join('')}</div>${named?'':'<p class="hint">These are contact positions. The signals depend on your equipment.</p>'}`:'<p>The source drawing does not number the contacts.</p>'}</section></div>
+${mateCard}
 ${r.uses.length?`<section class="card"><h2>Part numbers that use ${esc(r.title)}</h2><p class="hint">Common finishes and normal keying. Other class, finish and keying letters use the same contact arrangement.</p>${Object.entries(uses).map(([f,l])=>`<h3>${esc(f)}</h3>${codes(l)}`).join('')}</section>`:''}
-${r.insert&&ctx.has(r.insert)||r.same.length||r.mates.length?`<section class="card"><h2>Related part numbers</h2>${r.insert&&ctx.has(r.insert)?`<h3>Insert arrangement</h3>${codes([['',r.insert]])}`:''}${r.mates.length?`<h3>Mating half</h3>${codes(r.mates.map(c=>['',c]))}`:''}${r.same.length?`<h3>Same configuration from other makers</h3>${codes(r.same)}`:''}</section>`:''}
+${r.insert&&ctx.has(r.insert)||r.same.length?`<section class="card"><h2>Related part numbers</h2>${r.insert&&ctx.has(r.insert)?`<h3>Insert arrangement</h3>${codes([['',r.insert]])}`:''}${r.same.length?`<h3>Same configuration from other makers</h3>${codes(r.same)}`:''}</section>`:''}
 ${r.buy.rows.length?`<section class="card"><h2>Where to buy</h2><p class="code">${esc(r.buy.term)}</p>${r.buy.note?`<p class="hint">${esc(r.buy.note)}</p>`:''}${r.buy.rows.map(([t,l])=>`<p class="shop"><span class="tag">${esc(t)}</span> ${l.map(([a,u])=>`<a href="${esc(u)}" rel="nofollow noopener">${esc(a)}</a>`).join(' ')}</p>`).join('')}<p class="hint">Links open a search for this part. A decoded number is not always a part that is made.</p></section>`:''}
 ${near.length?`<section class="card"><h2>More ${esc(g[1])}</h2>${codes(near.map(x=>[plural(x.count,'contact'),x.title]))}<p><a href="/connectors/${g[0]}">See all ${esc(g[1])}</a></p></section>`:''}`;
- return shellPage({url:'/connectors/'+ctx.slugOf(r.title),title:`${r.title} pinout: ${plural(n,'contact')}${shellText}`,desc:`${lead} See the mating face, ${r.rear?'rear view, ':''}pin table, source and part details.`.slice(0,300),crumbs:[['Connector pages','/connectors/'],[g[1],'/connectors/'+g[0]],[r.title,null]],body});
+ return shellPage({url:'/connectors/'+ctx.slugOf(r.title),title:`${pName} pinout${pRest?', '+pRest:''}`,desc:`${lead} See the mating face, ${r.rear?'rear view, ':''}pin table, ${r.mate.mates.length?'mating connector, ':''}source and part details.`.slice(0,300),crumbs:[['Connector pages','/connectors/'],[g[1],'/connectors/'+g[0]],[r.title,null]],body});
 }
 
 (async()=>{
