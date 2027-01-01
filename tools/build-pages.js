@@ -6,8 +6,8 @@ const root=path.join(__dirname,'..'),out=(f,s)=>{const p=path.join(root,f);fs.mk
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const site=/<link rel="canonical" href="([^"]+)"/.exec(html)[1],name=/<h1>([^<]+)</.exec(html)[1],icon=/<link rel="icon"[^>]+href="([^"]+)"/.exec(html)[1];
 // The top bar matches the viewer. These pages have no script, so each menu entry is a link and the search box is a plain form.
-const nav=/<nav class="nav"[\s\S]*?<\/nav>/.exec(html)[0].replace(/<button type="button" data-tool="(\w+)">([\s\S]*?)<\/button>/g,'<a href="/#tool=$1">$2</a>'),mark=/<svg class="mark"[\s\S]*?<\/svg>/.exec(html)[0];
-const searchRow=(/<div class="search-row">[\s\S]*?<\/form>/.exec(html)[0]+'</div></div>').replace('<form id="lookup"','<form action="/" method="get"').replace(/<button class="btn" type="button" id="fltClear">.*?<\/button>/,'').replace(/<p class="hint" id="fltStatus".*?<div id="fltOut"><\/div>/,'<button class="primary" type="submit">Show matches</button>').replace('<span id="fltOn"></span>','').replace(/ id="\w+"/g,'');
+const links=s=>s.replace(/<button type="button" data-tool="(\w+)">([\s\S]*?)<\/button>/g,'<a href="/#tool=$1">$2</a>'),nav=links(/<nav class="nav"[\s\S]*?<\/nav>/.exec(html)[0]),mark=/<svg class="mark"[\s\S]*?<\/svg>/.exec(html)[0];
+const searchRow=links(/<div class="search-row">[\s\S]*?<\/form>/.exec(html)[0]+'</div></div>').replace('<form id="lookup"','<form action="/" method="get"').replace(/ id="\w+"/g,'');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
@@ -84,7 +84,7 @@ function shellPage({url,title,desc,crumbs,body}){
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>
 </head>
 <body>
-<header class="mast"><div class="wrap bar"><a class="brand" href="/">${mark}<span>${esc(name)}</span></a>${nav}</div>
+<header class="mast"><div class="ribbon"><div class="wrap bar"><a class="brand" href="/">${mark}<span>${esc(name)}</span></a>${nav}</div></div>
 ${searchRow}</header>
 <main class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb">${trail.map(([n,u])=>u?`<a href="${u}">${esc(n)}</a>`:`<span>${esc(n)}</span>`).join(' / ')}</nav>

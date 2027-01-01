@@ -30,15 +30,14 @@
 @media print{.nav,.report{display:none!important}.sheet-only>:not(#sheet){display:none!important}.sheet-only #sheet{display:block;color:#000;font-size:9pt}.sheet-only{background:#fff}#sheet h1{font-size:15pt;letter-spacing:0;margin:0 0 5pt}.sheet-faces{display:grid;grid-template-columns:1fr 1fr;gap:10pt}.sheet-faces.stack{grid-template-columns:1fr}.sheet-face svg{display:block;width:100%;max-height:250pt;margin:auto}.sheet-faces.stack .sheet-face svg{max-height:135pt}.sheet-facts{columns:3;column-gap:14pt;margin:6pt 0}.sheet-facts .pair{display:block;break-inside:avoid;border:0;padding:1pt 0;font-size:7.6pt;line-height:1.25}.sheet-facts dt,.sheet-facts dd{display:inline;font-size:7.6pt;color:#000}.sheet-facts dt::after{content:": "}.sheet-pins{display:grid;gap:0 9pt;align-items:start}#sheet table{width:100%;border-collapse:collapse;font-size:8pt}#sheet th,#sheet td{border:.6pt solid #888;padding:1.6pt 3pt;text-align:left;line-height:1.2;overflow-wrap:anywhere}#sheet .sheet-pins th:not(:last-child),#sheet .sheet-pins td:not(:last-child){width:1%;white-space:nowrap}#sheet .tight table{font-size:6.4pt}#sheet .tight th,#sheet .tight td{padding:.4pt 2pt}.sheet-foot{font-size:7pt;margin-top:5pt;color:#333}}
 @page{margin:11mm}
 /* Top bar: name and menus, with the search row below it */
-html{scroll-padding-top:118px}
+html{scroll-padding-top:122px}
 .mast{position:sticky;top:0;z-index:20;padding:0;border:0}
 .mast .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;width:min(1400px,calc(100% - 44px));min-height:48px}
 .brand{color:#fff;text-decoration:none;gap:10px}.mark{width:30px;height:30px}.brand h1{font-size:1.08rem;line-height:1.2;letter-spacing:-.01em;margin:0}
-.search-row{background:#fff;border-top:3px solid #19aa98;border-bottom:1px solid var(--line);padding:8px 0;color:var(--ink)}
+.mast{background:none}.mast .ribbon{background:#122541;border-bottom:3px solid #19aa98}.search-row{background:var(--paper);padding:14px 0 12px;color:var(--ink)}
 .mast .search{display:block;position:relative;width:min(1400px,calc(100% - 44px))}.search form{display:flex;gap:8px}
 .search input[type=search]{flex:1;width:100%;min-width:0;border:1px solid #9aafc4;border-radius:8px;padding:7px 12px;color:var(--ink);background:#fff;font:16px/1.4 var(--code)}.search input[type=search]::placeholder{font-family:system-ui,sans-serif;font-size:.94rem;color:#5b6d83}
-.search .primary{display:flex;align-items:center;gap:7px}.search .menu{position:static;flex:none}.search .menu>summary{height:100%;display:flex;align-items:center}.search .menu>summary.on{background:var(--soft);border-color:#4a9891;color:#005d55}#fltOn:not(:empty)::before{content:" · "}#fltOn{white-space:pre}
-.search .menu-list{left:0;right:0;width:auto;max-width:none;padding:12px 14px}.search .filters input,.search .filters select{font-size:16px}.search .filters select{max-width:100%}#fltClear{width:auto;border:1px solid #a9bdcf;padding:7px 12px}#fltStatus{margin:10px 0 6px;color:var(--muted)}#fltOut{display:grid;gap:2px;max-height:min(380px,50vh);overflow:auto}
+.search .primary{display:flex;align-items:center;gap:7px}.search .menu{flex:none}.search .menu>summary{height:100%;display:flex;align-items:center;padding:8px 16px}.search .menu>summary:hover{background:#edf6f6;border-color:#70a6a5}
 .search .suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;margin:0;background:#fff;max-height:min(420px,60vh);box-shadow:0 12px 32px #0b1b3340;color:var(--ink)}
 .nav{display:flex;align-items:center;gap:4px}.nav summary,.nav-link{color:#fff;font-weight:700;padding:8px 10px;border-radius:8px;text-decoration:none;white-space:nowrap}.nav summary:hover,.nav-link:hover,.nav .menu[open] summary{background:#24405f}
 .bar :focus-visible{outline-color:#76e0d0}
@@ -47,27 +46,27 @@ html{scroll-padding-top:118px}
 .menu-list button,.menu-list a{display:block;width:100%;text-align:left;padding:8px 11px;border:0;border-radius:8px;background:none;color:var(--ink);text-decoration:none}.menu-list b,.menu-list span{display:block}.menu-list span{color:var(--muted);font-size:.83rem;line-height:1.35}
 .menu-list button:not(:disabled):hover,.menu-list a:hover{background:var(--soft)}.menu-list :focus-visible{outline-color:#008a7e;outline-offset:-3px}
 /* Viewer first: the whole diagram fits under the bar */
-main{padding-top:14px}main.wrap{width:min(1400px,calc(100% - 44px))}.workspace{margin-top:0;grid-template-columns:minmax(0,1fr) minmax(300px,370px)}
+main{padding-top:0}main.wrap{width:min(1400px,calc(100% - 44px))}.workspace{margin-top:0;grid-template-columns:minmax(0,1fr) minmax(300px,370px)}
 .intro{margin:0 2px 10px;color:var(--muted)}.intro b{color:var(--ink)}.flash{margin:0 0 10px;padding:8px 12px;border-radius:8px;background:var(--soft);color:#00483f;font-weight:650}
 .card-head{padding:10px 16px;align-items:center}.card-head h2{margin:0;font-size:1.25rem}.back{border:0;background:none;padding:0 0 3px;color:#005f71;font-size:.85rem;font-weight:700;text-decoration:underline;text-underline-offset:.19em}
 .toolbar select{font-size:.85rem;font-weight:650}.toolbar .menu>summary{font-size:.82rem;padding:6px 9px}.toolbar .menu>summary:hover{background:#edf6f6;border-color:#70a6a5}
-.stage{min-height:0}.stage:not(:has(.is-zoom)){max-height:none}.stage svg:not(.is-zoom){max-height:max(300px,calc(100dvh - 276px))}
+.stage{min-height:0}.stage:not(:has(.is-zoom)){max-height:none}.stage svg:not(.is-zoom){max-height:max(300px,calc(100dvh - 282px))}
 .meta .pinbox{margin:0 0 8px}.meta h2{margin-bottom:8px}
 .toolbar .push{display:flex;gap:8px}.mast .suggest .hint{color:var(--muted)}
 /* Side panel */
 #panel .needs{background:none}#panel{width:min(780px,100%);max-width:100%;height:100dvh;max-height:100dvh;margin:0 0 0 auto;padding:0;border:0;background:#fff;color:var(--ink);box-shadow:-12px 0 40px #0b1b3340}#panel[open]{display:flex;flex-direction:column}#panel::backdrop{background:#0b1b3373}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line)}.panel-head h2{font-size:1.2rem}
 .panel-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px 4px 24px}.panel-body .rows{max-height:none}.lookup .input-row{max-width:36rem}body:has(#panel[open]){overflow:hidden}
-@media(max-width:1020px){.stage svg:not(.is-zoom){max-height:max(300px,calc(100dvh - 290px))}}
+@media(max-width:1020px){.stage svg:not(.is-zoom){max-height:max(300px,calc(100dvh - 296px))}}
 @media(max-width:820px){.workspace{grid-template-columns:minmax(0,1fr)}.leftcol{display:contents}.online{order:3}}
-@media(max-width:640px){.mast .bar,.mast .search,main.wrap{width:calc(100% - 22px)}.search .primary span{display:none}.search .filters label{flex:1 1 100%}.brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.nav{gap:0}.nav .menu{position:static}.nav .menu-list{left:0;right:0;top:47px;width:auto;margin:0 11px}.toolbar{padding:8px 11px;gap:7px}.toolbar{position:relative}.toolbar .push{margin-left:0}.toolbar .menu{position:static}.toolbar .menu-list{left:11px;right:11px;top:calc(100% - 2px);width:auto}.card-head{padding:9px 13px}.panel-head{padding:10px 14px}.panel-body{padding-inline:0}.stage svg:not(.is-zoom){max-height:none}}
+@media(max-width:640px){.mast .bar,.mast .search,main.wrap{width:calc(100% - 22px)}.search .primary span{display:none}.search .menu{position:static}.search .menu>summary{padding-inline:12px}.search .menu-list{left:0;right:0;width:auto;max-width:none}.brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.nav{gap:0}.nav .menu{position:static}.nav .menu-list{left:0;right:0;top:47px;width:auto;margin:0 11px}.toolbar{padding:8px 11px;gap:7px}.toolbar{position:relative}.toolbar .push{margin-left:0}.toolbar .menu{position:static}.toolbar .menu-list{left:11px;right:11px;top:calc(100% - 2px);width:auto}.card-head{padding:9px 13px}.panel-head{padding:10px 14px}.panel-body{padding-inline:0}.stage svg:not(.is-zoom){max-height:none}}
 @media print{#panel,.search-row,.intro,.flash,.back{display:none!important}.mast{position:static}.mast .bar{display:block}.brand{color:#132743}.stage svg:not(.is-zoom){max-height:440px}}
 </style>
 </head>
 <body>
-<header class="mast"><div class="wrap bar"><a class="brand" href="/"><svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2"/><path d="M20 4h8v8h-8z" fill="currentColor"/><circle cx="17" cy="20" r="2.6" fill="currentColor"/><circle cx="31" cy="20" r="2.6" fill="currentColor"/><circle cx="17" cy="31" r="2.6" fill="currentColor"/><circle cx="31" cy="31" r="2.6" fill="currentColor"/><circle cx="24" cy="25.5" r="2.6" fill="currentColor"/></svg><h1>Electronic Connector Type Assistant</h1></a>
-<nav class="nav" aria-label="Site"><details class="menu" name="nav"><summary>Tools</summary><div class="menu-list"><button type="button" data-tool="mateBox"><b>Find the mating connector</b><span>Enter a part number to get its other half</span></button><button type="button" data-tool="needsBox"><b>Choose a connector for a cable</b><span>Start from wire size, voltage and where it is used</span></button><button type="button" data-tool="idBox"><b>Identify a connector</b><span>Start from its shape, pin count and size</span></button><button type="button" data-tool="finder"><b>Filter by shell size, contact size or rating</b><span>Detailed filter for military contact arrangements</span></button><button type="button" data-tool="loadDetails"><b>Add your own layout</b><span>Load contact positions or signal names from a CSV</span></button></div></details><details class="menu" name="nav"><summary>Browse</summary><div class="menu-list"><button type="button" data-tool="milCatalog"><b>Military connectors</b><span>MIL-DTL and MIL-STD inserts and detail sheets</span></button><button type="button" data-tool="industryCatalog"><b>Industry connectors</b><span>Glenair, Amphenol, ITT Cannon, Fischer and others</span></button><button type="button" data-tool="portCatalog"><b>Common electronic connectors</b><span>USB, HDMI, RJ45, RS-232, JST, M12, Deutsch, NEMA</span></button><a href="/connectors/"><b>All connector pages</b><span>One page for each connector, grouped by family</span></a></div></details><a class="nav-link" href="/guides/">Guides</a></nav></div>
-<div class="search-row"><div class="wrap search"><form id="lookup" role="search"><input id="part" name="q" type="search" maxlength="80" aria-label="Part number, insert code or keyword" placeholder="Part number or keyword" autocomplete="off" spellcheck="false" autocapitalize="characters" enterkeyhint="search"><details class="menu" id="filter"><summary class="btn">Filter<span id="fltOn"></span></summary><div class="menu-list keep"><div class="filters"><label>Connector type <select id="fltType" name="type"><option value="">Any type</option><option value="38999">38999 circular</option><option value="26482">26482 circular</option><option value="5015">5015 circular</option><option value="83723">83723 circular</option><option value="micro">Micro-D and Nano-D</option><option value="dsub">D-Sub</option><option value="glenair">Glenair Mighty Mouse and 806</option><option value="push">LEMO and Fischer push-pull</option><option value="rf">RF and coaxial</option><option value="port">USB, video, network, serial and audio</option><option value="board">Wire-to-board: JST, Molex, headers</option><option value="sensor">M8, M12 and 7/8 inch</option><option value="vehicle">Vehicle: Deutsch DT, DTM and similar</option><option value="power">Power: IEC, NEMA, DC</option><option value="other">Other connectors</option></select></label><label>Number of contacts <input id="fltN" name="n" type="number" min="1" max="200" inputmode="numeric" placeholder="Any"></label><button class="btn" type="button" id="fltClear">Clear</button></div><p class="hint" id="fltStatus" role="status" aria-live="polite"></p><div id="fltOut"></div></div></details><button id="showLayout" class="primary" type="submit" aria-label="Search"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><span>Search</span></button></form><div id="suggest" class="suggest" aria-label="Matching connectors" hidden></div></div></div></header>
+<header class="mast"><div class="ribbon"><div class="wrap bar"><a class="brand" href="/"><svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2"/><path d="M20 4h8v8h-8z" fill="currentColor"/><circle cx="17" cy="20" r="2.6" fill="currentColor"/><circle cx="31" cy="20" r="2.6" fill="currentColor"/><circle cx="17" cy="31" r="2.6" fill="currentColor"/><circle cx="31" cy="31" r="2.6" fill="currentColor"/><circle cx="24" cy="25.5" r="2.6" fill="currentColor"/></svg><h1>Electronic Connector Type Assistant</h1></a>
+<nav class="nav" aria-label="Site"><details class="menu" name="nav"><summary>Browse</summary><div class="menu-list"><button type="button" data-tool="milCatalog"><b>Military connectors</b><span>MIL-DTL and MIL-STD inserts and detail sheets</span></button><button type="button" data-tool="industryCatalog"><b>Industry connectors</b><span>Glenair, Amphenol, ITT Cannon, Fischer and others</span></button><button type="button" data-tool="portCatalog"><b>Common electronic connectors</b><span>USB, HDMI, RJ45, RS-232, JST, M12, Deutsch, NEMA</span></button><a href="/connectors/"><b>All connector pages</b><span>One page for each connector, grouped by family</span></a></div></details><a class="nav-link" href="/guides/">Guides</a></nav></div></div>
+<div class="search-row"><div class="wrap search"><form id="lookup" role="search"><input id="part" name="q" type="search" maxlength="80" aria-label="Part number, insert code or keyword" placeholder="Part number or keyword" autocomplete="off" spellcheck="false" autocapitalize="characters" enterkeyhint="search"><details class="menu" name="nav"><summary class="btn">Tools</summary><div class="menu-list"><button type="button" data-tool="filterBox"><b>Filter by type and contact count</b><span>List every connector of one type or size</span></button><button type="button" data-tool="mateBox"><b>Find the mating connector</b><span>Enter a part number to get its other half</span></button><button type="button" data-tool="needsBox"><b>Choose a connector for a cable</b><span>Start from wire size, voltage and where it is used</span></button><button type="button" data-tool="idBox"><b>Identify a connector</b><span>Start from its shape, pin count and size</span></button><button type="button" data-tool="finder"><b>Filter by shell size, contact size or rating</b><span>Detailed filter for military contact arrangements</span></button><button type="button" data-tool="loadDetails"><b>Add your own layout</b><span>Load contact positions or signal names from a CSV</span></button></div></details><button id="showLayout" class="primary" type="submit" aria-label="Search"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><span>Search</span></button></form><div id="suggest" class="suggest" aria-label="Matching connectors" hidden></div></div></div></header>
 <main class="wrap">
 <p class="intro" id="intro"><b>Search a part number to see its contact layout.</b> Insert codes such as C35 and words such as “jam nut” work too. This is an example:</p>
 <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
@@ -86,6 +85,7 @@ main{padding-top:14px}main.wrap{width:min(1400px,calc(100% - 44px))}.workspace{m
 <p class="foot"><b>Reference drawings, not wiring instructions.</b> Contact IDs are physical positions, not signal assignments. Verify against the current detail sheet and the actual part. Shell artwork is not to scale and omits thread details and some hardware. Key markings are shown only where supported. Version 3.4.</p>
 </main>
 <dialog id="panel" aria-labelledby="panelTitle"><div class="panel-head"><h2 id="panelTitle"></h2><button type="button" class="btn" id="panelClose">Close</button></div><div class="panel-body" id="panelBody">
+<section class="tool lookup" id="filterBox" data-title="Filter by type and contact count" hidden><div class="inside"><div class="filters"><label>Connector type <select id="fltType"><option value="">Any type</option><option value="38999">38999 circular</option><option value="26482">26482 circular</option><option value="5015">5015 circular</option><option value="83723">83723 circular</option><option value="micro">Micro-D and Nano-D</option><option value="dsub">D-Sub</option><option value="glenair">Glenair Mighty Mouse and 806</option><option value="push">LEMO and Fischer push-pull</option><option value="rf">RF and coaxial</option><option value="port">USB, video, network, serial and audio</option><option value="board">Wire-to-board: JST, Molex, headers</option><option value="sensor">M8, M12 and 7/8 inch</option><option value="vehicle">Vehicle: Deutsch DT, DTM and similar</option><option value="power">Power: IEC, NEMA, DC</option><option value="other">Other connectors</option></select></label><label>Number of contacts <input id="fltN" type="number" min="1" max="200" inputmode="numeric" placeholder="Any"></label><button class="btn" type="button" id="fltClear">Clear</button></div><p class="hint" id="fltStatus" role="status" aria-live="polite"></p><div id="fltOut" class="rows"></div></div></section>
 <section class="tool lookup needs" id="mateBox" data-title="Find the mating connector" hidden><form class="inside" id="mateForm"><label for="mPart">Part number you have</label><div class="input-row"><input id="mPart" type="text" maxlength="80" placeholder="For example D38999/26WC35SN" autocomplete="off" spellcheck="false" autocapitalize="characters"><button class="primary" type="submit">Find mate</button></div><p class="hint" id="mStatus" role="status" aria-live="polite"></p><div id="mOut"></div><p class="hint">A suggested number follows the numbering rules. It is not always a part that is made, so confirm it with the seller and the detail sheet.</p></form></section>
 <section class="tool lookup needs" id="needsBox" data-title="Choose a connector for a cable" hidden><form class="inside" id="needs"><div class="filters"><label>What does the cable carry? <select id="nType"><option value="wires">Power or signal wires</option><option value="rf">Radio or video coax</option><option value="fiber">Fiber optic</option><option value="port">USB, display, network, audio or serial</option></select></label></div>
 <div data-need="wires"><div id="nGroups"></div><button class="btn" type="button" id="nAdd">Add another wire size</button><div class="filters"><label>Voltage <input id="nVolts" type="number" min="0" step="any" inputmode="decimal" placeholder="Optional"></label><label>AC or DC <select id="nDc"><option value="dc">DC</option><option value="ac">AC</option></select></label><label>Where is it used? <select id="nEnv"><option value="">Any place</option><option value="wet">Outdoors, wet or in a vehicle</option><option value="air">Aircraft or strong vibration</option><option value="ship">On a ship</option></select></label><label>Shape <select id="nShape"><option value="">Any shape</option><option value="c">Round</option><option value="r">Rectangular</option></select></label><label>How it locks <select id="nCpl"><option value="">Any lock</option><option value="threaded">Threaded</option><option value="bayonet">Bayonet (quarter turn)</option><option value="push-pull">Push-pull</option><option value="screws">Small screws</option></select></label><label>I need the <select id="nMount"><option value="plug">Cable plug</option><option value="jam">Panel side, jam nut</option><option value="flange">Panel side, flange</option></select></label><label>Contacts <select id="nSex"><option value="S">Sockets</option><option value="P">Pins</option></select></label><label>Spare contacts <select id="nSpare"><option value="any">Any number</option><option value="0">None</option><option value="0.25">Up to 25%</option><option value="0.5">Up to 50%</option></select></label></div><p class="hint">The side that stays powered normally gets sockets, so live contacts are harder to touch.</p></div>
@@ -2780,9 +2780,7 @@ function search(text,max=12){
  if(!words.length)return [];
  const joined=text.toUpperCase().replace(/[^A-Z0-9]+/g,'');
  const scored=[];
- const on=filterOn();
  for(const r of searchRows){
-  if(on&&!passes(r))continue;
   const code=r.code.toUpperCase().replace(/[^A-Z0-9]+/g,'');let s=0;
   if(code===joined)s=100;else if(joined.length>1&&/\d/.test(joined)&&/[A-Z]/.test(joined)&&code.startsWith(joined))s=80;
   else if(words.every(w=>/^\d{1,3}$/.test(w)?(' '+r.hay+' ').includes(' '+w+' '):r.hay.includes(w)))s=50+words.filter(w=>(' '+r.hay+' ').includes(' '+w+' ')).length;
@@ -2795,7 +2793,7 @@ function search(text,max=12){
  for(const [s,r] of scored){if(used.has(r.code))continue;used.add(r.code);const k=r.text.split(' ').slice(0,3).join(' ');(s<80&&(seen[k]=(seen[k]||0)+1)>1?rest:first).push(r);}
  return [...first,...rest].slice(0,max);
 }
-// ---- Filter beside the search box: connector type and number of contacts ----
+// ---- Filter tool: connector type and number of contacts ----
 const typeRules=[['push',/LEMO|Fischer/i],['other',/^(AS39029|AS85049)/],['38999',/38999/],['26482',/26482/],['83723',/83723/],['5015',/5015/],['glenair',/Mighty Mouse|Series 80[67]/],['micro',/Micro-D|Nano|83513|32139/i],['dsub',/D-Sub|24308|HiPer-D/],['rf',/39012|^Coaxial/],['board',/^(Wire-to-board|Pin header|Ribbon cable)/],['sensor',/^(M8|M12|7\/8 inch) circular/],['vehicle',/DEUTSCH DT|Superseal|Weather Pack|Metri-Pack/],['power',/^IEC 60320|^NEMA|XT series|^DC power|^ATX|^Peripheral power|powerCON|Powerpole/]];
 const filterOn=()=>!!($('fltType').value||$('fltN').value);
 function passes(r){
@@ -2803,27 +2801,20 @@ function passes(r){
  const t=$('fltType').value,n=parseInt($('fltN').value,10);
  return (!t||r.type===t)&&(!n||r.n===n);
 }
-const filterText=()=>[$('fltType').value&&$('fltType').selectedOptions[0].textContent,$('fltN').value&&`${$('fltN').value} contact${$('fltN').value==='1'?'':'s'}`].filter(Boolean).join(', ');
 const resultRow=(r,n)=>{const b=node('button',undefined,'row');b.type='button';b.append(node('b',r.code),node('span',r.text+(n&&!/contacts?\b/i.test(r.text)?` · ${n} contact${n===1?'':'s'}`:'')));b.addEventListener('click',()=>pick(r.code));return b;};
 function runFilter(){
- const on=filterOn(),seen=new Set(),rows=on?searchRows.filter(r=>passes(r)&&!seen.has(r.code)&&seen.add(r.code)):[],k=!!$('fltType').value+!!$('fltN').value;
- $('fltOn').textContent=k||'';$('filter').querySelector('summary').classList.toggle('on',on);
- $('fltStatus').textContent=!on?'Choose a type, a number of contacts, or both.':rows.length?`${rows.length} match${rows.length===1?'':'es'}${rows.length>60?', first 60 shown. Add a word in the search box to narrow them.':'.'}`:'Nothing matches. Try another type or number of contacts.';
- $('fltOut').replaceChildren(...rows.slice(0,60).map(r=>resultRow(r,r.n)));$('fltOut').scrollTop=0;
+ const on=filterOn(),seen=new Set(),rows=on?searchRows.filter(r=>passes(r)&&!seen.has(r.code)&&seen.add(r.code)):[];
+ $('fltStatus').textContent=!on?'Choose a type, a number of contacts, or both.':rows.length?`${rows.length} match${rows.length===1?'':'es'}${rows.length>60?', first 60 shown.':'.'}`:'Nothing matches. Try another type or number of contacts.';
+ $('fltOut').replaceChildren(...rows.slice(0,60).map(r=>resultRow(r,r.n)));
 }
 function clearFilter(){$('fltType').value='';$('fltN').value='';runFilter();}
 // Every way of choosing a part ends here: the panel closes and the page goes to the diagram.
 function pick(code){const from=openTool;$('part').value=code;hideSuggest();$('custom').value='';show(resolvePart(code));toViewer(from);}
 function hideSuggest(){$('suggest').hidden=true;$('suggest').replaceChildren();}
-function filterNote(t){const d=node('p',t+' ','hint'),b=node('button','Clear filter','btn');b.type='button';b.addEventListener('click',e=>{e.stopPropagation();clearFilter();$('part').focus();showSuggest($('part').value.trim());});d.append(b);return d;}
 function showSuggest(text,title){
  const rows=search(text);
- if(!rows.length){
-  if(!filterOn()||!resolvePart(text).error){hideSuggest();return 0;}
-  $('suggest').replaceChildren(filterNote(`Nothing matches “${text}” with this filter: ${filterText()}`));$('suggest').hidden=false;return 1;
- }
+ if(!rows.length){hideSuggest();return 0;}
  $('suggest').replaceChildren(node('p',title||'Matching connectors','hint'),...rows.map(r=>resultRow(r)));
- if(filterOn())$('suggest').prepend(filterNote(`Only showing: ${filterText()}`));
  $('suggest').hidden=false;return rows.length;
 }
 // Strip a leading maker name only when the full text is not recognized.
@@ -2898,7 +2889,7 @@ $('panel').addEventListener('click',e=>{if(e.target===$('panel'))$('panel').clos
 $('panelClose').addEventListener('click',()=>$('panel').close());
 $('back').addEventListener('click',()=>showTool($('back').dataset.tool));
 for(const b of document.querySelectorAll('[data-tool]'))if(b.id!=='back')b.addEventListener('click',()=>showTool(b.dataset.tool));
-document.addEventListener('click',e=>{const m=e.target.closest?.('.menu');closeMenus(m&&!e.target.closest('.menu-list:not(.keep)')?m:null);});
+document.addEventListener('click',e=>{const m=e.target.closest?.('.menu');closeMenus(m&&!e.target.closest('.menu-list')?m:null);});
 document.addEventListener('keydown',e=>{const m=e.key==='Escape'&&document.querySelector('.menu[open]');if(m){m.open=false;m.querySelector('summary').focus();}});
 let current=identify('D38999/26WC35SN'),model=getLayout(current),selected='',zoomed=false;
 const standardWarning='Reference only. Confirm the mating face, keying and contact IDs against the controlling drawing before wiring or inspection.';
@@ -3080,14 +3071,9 @@ function runLookup(){
 }
 const setHash=q=>{try{history.replaceState(null,'','#pn='+encodeURIComponent(q.title))}catch{}};
 function addIndex(el,keys){for(const k of keys){const b=node('button',k,'chip');b.type='button';b.addEventListener('click',()=>{pick(k)});el.append(b)}}
-$('lookup').addEventListener('submit',e=>{
- e.preventDefault();const t=$('part').value.trim();
- // With nothing new typed, Search lists what the filter finds.
- if(filterOn()&&(!t||t===current.title)){hideSuggest();runFilter();$('filter').open=true;return;}
- closeMenus();runLookup();
-});
+$('lookup').addEventListener('submit',e=>{e.preventDefault();closeMenus();runLookup()});
 $('fltType').addEventListener('change',runFilter);$('fltN').addEventListener('input',runFilter);$('fltClear').addEventListener('click',clearFilter);
-$('filter').addEventListener('toggle',()=>{if($('filter').open){hideSuggest();runFilter();}});
+runFilter();
 for(const b of document.querySelectorAll('[data-pn]'))b.addEventListener('click',()=>pick(b.dataset.pn));
 $('part').addEventListener('input',()=>{closeMenus();const v=$('part').value.trim();if(v.length<2)hideSuggest();else showSuggest(v);});
 $('part').addEventListener('keydown',e=>{if(e.key==='Escape')hideSuggest();else if(e.key==='ArrowDown'&&!$('suggest').hidden){e.preventDefault();$('suggest').querySelector('button')?.focus();}});
@@ -3576,12 +3562,10 @@ function fromTool(){
  return true;
 }
 addEventListener('hashchange',fromTool);
-// Connector pages and guides send their search row here as /?q=&type=&n=.
+// Connector pages and guides send their search box here as /?q=.
 function fromQuery(){
- const a=new URLSearchParams(location.search),v=(a.get('q')||'').trim().slice(0,80);$('fltType').value=a.get('type')||'';if(!$('fltType').value)$('fltType').value='';$('fltN').value=/^\d{1,3}$/.test(a.get('n')||'')?a.get('n'):'';
- if(!v&&!filterOn())return false;
- history.replaceState(null,'',location.pathname);show(current);runFilter();
- if(v){$('part').value=v;runLookup();}else $('filter').open=true;
+ const v=(new URLSearchParams(location.search).get('q')||'').trim().slice(0,80);if(!v)return false;
+ history.replaceState(null,'',location.pathname);show(current);$('part').value=v;runLookup();
  return true;
 }
 if(!fromHash()&&!fromAction()&&!fromMate()&&!fromTool()&&!fromQuery()){show(current);history.replaceState(null,'',location.pathname);$('intro').hidden=false;}
